@@ -21,7 +21,9 @@
     "question": "What can a trainee diagnose after AI support ends?",
     "topic": "Assistance and retention",
     "description": "A technician practises one four-way diagnosis per day. Direct advice and guided attempts can both help today. Compare the four schedules after a break and on unfamiliar equipment.",
-    "study": "Compare the two mixed schedules. Both have the same number of guided days. Why does their order matter when knowledge decays?"
+    "study": "Compare the two mixed schedules. Both have the same number of guided days. Why does their order matter when knowledge decays?",
+    "repository": "https://github.com/kimphuctran/human-ai-co-adaptation",
+    "lab": "https://kimphuctran.github.io/human-ai-co-adaptation/"
   },
   {
     "slug": "reliable-ai-systems",
@@ -45,34 +47,9 @@
     "question": "Will a temperature model travel to a warmer factory?",
     "topic": "Federated thermal prediction",
     "description": "Three sites share regression summaries to fit two models for the next minute. At a fourth site, change the air temperature or cooling rate and compare each model with carrying the last reading forward.",
-    "study": "Compare site D with A–C. Change cooling while holding the ambient shift fixed. Which physical assumption has stopped transferring?"
-  },
-  {
-    "slug": "raids-2026",
-    "title": "Responsible Artificial Intelligence and Data Science",
-    "subtitle": "Second EAI International Conference, RAIDS 2026, Danang, Vietnam, March 10–12, 2026, Proceedings",
-    "name": "Responsible Artificial Intelligence and Data Science: Second EAI International Conference, RAIDS 2026, Danang, Vietnam, March 10–12, 2026, Proceedings",
-    "year": 2027,
-    "isbn": "978-3-032-47151-2",
-    "ebook": "",
-    "doi": "",
-    "publisher": "Springer",
-    "series": "Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering, vol. 728",
-    "status": "Forthcoming",
-    "due": "",
-    "kind": "Proceedings",
-    "people": [
-      "Sébastien Thomassey",
-      "Kim Duc Tran",
-      "Frédéric Vanderhaegen",
-      "Kim-Phuc Tran"
-    ],
-    "role": "Editors",
-    "url": "https://link.springer.com/book/9783032471512",
-    "question": "Which cases deserve a second opinion?",
-    "topic": "Expert review",
-    "description": "A team can check only a few model decisions. Compare a queue ordered by uncertainty with one ordered by the loss a reviewer could prevent.",
-    "study": "Find a budget where the queues differ. Which case enters each list first, and how much can review change its outcome?"
+    "study": "Compare site D with A–C. Change cooling while holding the ambient shift fixed. Which physical assumption has stopped transferring?",
+    "repository": "https://github.com/kimphuctran/reliable-ai-systems",
+    "lab": "https://kimphuctran.github.io/reliable-ai-systems/"
   },
   {
     "slug": "explainable-anomalies",
@@ -96,34 +73,9 @@
     "question": "Is the motor faulty or just carrying a heavier load?",
     "topic": "Explainable monitoring",
     "description": "Temperature and vibration both depend on motor load. Score each reading against a fixed baseline, then account for the actual load. Each squared residual contributes points to the alert.",
-    "study": "Compare the high-load and mixed cases. Identify the channel contributing the most points. What additional observation would help you diagnose a cause?"
-  },
-  {
-    "slug": "raids-2024",
-    "title": "Responsible Artificial Intelligence and Data Science",
-    "subtitle": "First EAI International Conference, RAIDS 2024, Danang, Vietnam, October 22–24, 2024, Proceedings",
-    "name": "Responsible Artificial Intelligence and Data Science: First EAI International Conference, RAIDS 2024, Danang, Vietnam, October 22–24, 2024, Proceedings",
-    "year": 2026,
-    "isbn": "978-3-032-14054-8",
-    "ebook": "978-3-032-14055-5",
-    "doi": "10.1007/978-3-032-14055-5",
-    "publisher": "Springer",
-    "series": "Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering, vol. 673",
-    "status": "Published",
-    "due": "",
-    "kind": "Proceedings",
-    "people": [
-      "Sébastien Thomassey",
-      "Kim-Phuc Tran",
-      "Frédéric Vanderhaegen",
-      "Tsan-Ming Choi"
-    ],
-    "role": "Editors",
-    "url": "https://link.springer.com/book/10.1007/978-3-032-14055-5",
-    "question": "Can a calibrated score mislead both groups?",
-    "topic": "Group calibration",
-    "description": "A risk model assigns the same probabilities to two groups. Look at outcomes within each group before deciding whether the pooled calibration score is informative.",
-    "study": "Identify the errors that cancel when the two groups are combined. Would the same cancellation survive a change in group proportions?"
+    "study": "Compare the high-load and mixed cases. Identify the channel contributing the most points. What additional observation would help you diagnose a cause?",
+    "repository": "https://github.com/kimphuctran/explainable-anomaly-detection",
+    "lab": "https://kimphuctran.github.io/explainable-anomaly-detection/"
   },
   {
     "slug": "industry-5",
@@ -148,7 +100,9 @@
     "question": "How much delay would you accept to space out heavy jobs?",
     "topic": "Production scheduling",
     "description": "Six orders share a workstation. Each change of product family takes time. Enumerate all 720 schedules and compare the best in each class of consecutive heavy jobs.",
-    "study": "Find the smallest penalty that changes the preferred order. Compare its finishing time with its summed tardiness. These measure different costs."
+    "study": "Find the smallest penalty that changes the preferred order. Compare its finishing time with its summed tardiness. These measure different costs.",
+    "repository": "https://github.com/kimphuctran/computational-techniques-industry-5",
+    "lab": "https://kimphuctran.github.io/computational-techniques-industry-5/"
   },
   {
     "slug": "safety-reliability",
@@ -172,7 +126,9 @@
     "question": "When do extra channels stop improving reliability?",
     "topic": "Common failures",
     "description": "An inspection system calls for a review when enough channels flag a lot. Compare voting rules as an increasing share of errors comes from a fault that affects every channel.",
-    "study": "Compare the cost ranking with the miss-rate ranking. Then set the shared fraction to 100%. What happened to the value of redundancy?"
+    "study": "Compare the cost ranking with the miss-rate ranking. Then set the shared fraction to 100%. What happened to the value of redundancy?",
+    "repository": "https://github.com/kimphuctran/ai-safety-reliability",
+    "lab": "https://kimphuctran.github.io/ai-safety-reliability/"
   },
   {
     "slug": "saseiot-2023",
@@ -199,7 +155,9 @@
     "question": "How often will a sensor go silent for four seconds?",
     "topic": "Sensor outages",
     "description": "A sensor reports once a second. A link can lose the same average number of packets in scattered misses or long bursts. Compare the risk of a gap within two minutes.",
-    "study": "Raise persistence towards one. Why can a longer average burst coincide with fewer windows containing any burst?"
+    "study": "Raise persistence towards one. Why can a longer average burst coincide with fewer windows containing any burst?",
+    "repository": "https://github.com/kimphuctran/saseiot-2023",
+    "lab": "https://kimphuctran.github.io/saseiot-2023/"
   },
   {
     "slug": "smart-manufacturing",
@@ -223,7 +181,9 @@
     "question": "Which lots should get the last inspection slots?",
     "topic": "Inspection policy",
     "description": "Nine lots differ in defect probability, inspection cost and the consequences of release. Compare ranking by probability with ranking by expected savings.",
-    "study": "At three slots, compare expected escapes and total cost. Explain why a policy that misses more defective lots can cost less."
+    "study": "At three slots, compare expected escapes and total cost. Explain why a policy that misses more defective lots can cost less.",
+    "repository": "https://github.com/kimphuctran/ai-smart-manufacturing",
+    "lab": "https://kimphuctran.github.io/ai-smart-manufacturing/"
   },
   {
     "slug": "graphical-models",
@@ -247,7 +207,9 @@
     "question": "What is a second sensor reading worth?",
     "topic": "Bayesian evidence",
     "description": "Sensor A has raised an alarm. Sensor B sometimes copies A, and otherwise takes an independent reading given the defect state. Find the highest fee worth paying for the new information.",
-    "study": "Compare the second reading with a fee of 0.50 cost units. When does its expected value fall below this fee?"
+    "study": "Compare the second reading with a fee of 0.50 cost units. When does its expected value fall below this fee?",
+    "repository": "https://github.com/kimphuctran/graphical-models-decision-support",
+    "lab": "https://kimphuctran.github.io/graphical-models-decision-support/"
   },
   {
     "slug": "control-charts",
@@ -271,6 +233,8 @@
     "question": "Which chart detects a small change sooner?",
     "topic": "Statistical process control",
     "description": "A production measurement shifts upwards. Follow a one-sided Shewhart chart and a cumulative sum chart on paired synthetic streams. Each trial stops at 2,000 observations at the latest.",
-    "study": "Use the zero-shift reference. Compare the in-control means with their Monte Carlo standard errors before interpreting a change in detection delay."
+    "study": "Use the zero-shift reference. Compare the in-control means with their Monte Carlo standard errors before interpreting a change in detection delay.",
+    "repository": "https://github.com/kimphuctran/control-charts-machine-learning",
+    "lab": "https://kimphuctran.github.io/control-charts-machine-learning/"
   }
 ]
