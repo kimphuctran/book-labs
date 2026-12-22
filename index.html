@@ -114,6 +114,16 @@ footer a{color:var(--green);white-space:nowrap}
 @media(max-width:440px){h1 em{display:block}.long{display:none}.book,.book.feature{grid-template-columns:60px minmax(0,1fr);column-gap:16px}.feature .meta time{width:100%}.feature .meta time:before{display:none}.links{gap:5px 12px}.open{gap:8px;padding:10px 12px}}
 @media(max-width:365px){.choices button{font-size:13px}.brand svg{display:none}.links{font-size:12px;gap:4px 11px}.open{padding:10px}.book,.book.feature{grid-template-columns:48px minmax(0,1fr);column-gap:13px}.feature{padding:17px 12px}.summary span:first-child{letter-spacing:.06em}}
 @media print{body{border:0}.shell{width:100%}.filters,nav,.jacket,.links,footer a,.summary{display:none!important}.hero{padding:18px 0}.book,.book.feature{display:block;grid-column:1/-1;break-inside:avoid;padding:12px 0;border:0;border-top:1px solid #aaa;background:white}.book[hidden]{display:none}.case{margin-top:7px}.feature h2 .sub{min-height:0}.case p{font-size:16px}}
+
+#language{font:500 14px/1.4 system-ui,sans-serif;color:var(--ink);border:1px solid #b6c4c0;background:#fff;border-radius:6px;padding:7px 10px;cursor:pointer;max-width:100%}
+#language:focus-visible{outline:3px solid #cc7e2b;outline-offset:3px}
+
+header,nav,.choices{flex-wrap:wrap}
+header{height:auto;min-height:78px;padding:12px 0;gap:12px}
+h1,.people{overflow-wrap:anywhere}
+#count{flex-shrink:0}
+@media(max-width:900px){.filters{flex-direction:column-reverse;align-items:stretch;padding-top:16px;gap:2px}.search{width:100%}}
+@media(max-width:660px){nav{width:100%;gap:8px 12px}#language{margin-left:auto}nav a:first-child{max-width:36%}.choices{gap:0 6px}.choices button{flex:1 1 25%;align-self:stretch}.choices small{display:block}}
 </style>
 </head>
 <body id="top">
@@ -125,8 +135,14 @@ footer a{color:var(--green);white-space:nowrap}
 <path d="M20 31C14 26 9 25 2 25V5C10 5 15 7 20 11C25 7 30 5 38 5V25C31 25 26 26 20 31ZM20 11V31M6 10Q12 10 16 14M6 15Q12 15 16 19M6 20Q12 20 16 24M34 10Q28 10 24 14M34 15Q28 15 24 19M34 20Q28 20 24 24"/>
 </svg>Kim Phuc Tran</div>
 <nav aria-label="External links">
-<a href="https://sites.google.com/view/kim-phuc-tran#h.xxx9knt3r6xg"><span class="long">Academic </span>Profile <span aria-hidden="true">↗</span></a>
+<a href="https://sites.google.com/view/kim-phuc-tran#h.xxx9knt3r6xg">Academic Profile <span aria-hidden="true">↗</span></a>
 <a href="https://github.com/kimphuctran/book-labs">GitHub <span aria-hidden="true">↗</span></a>
+<select id="language" aria-label="Language">
+<option lang="en" value="en">English</option>
+<option lang="fr" value="fr">Français</option>
+<option lang="vi" value="vi">Tiếng Việt</option>
+<option lang="nl" value="nl">Nederlands</option>
+</select>
 </nav>
 </header>
 <main>
@@ -157,7 +173,7 @@ footer a{color:var(--green);white-space:nowrap}
 </svg></div>
 <div class="record">
 <div class="meta"><span class="status">Forthcoming</span><time datetime="2027">28 February 2027</time></div>
-<h2 id="book-human-ai-co-adaptation">Human–AI Co-Adaptation: <span class="sub">Cognitive Autonomy, Psychological Well-Being, and Protective AI</span></h2>
+<h2 lang="en" id="book-human-ai-co-adaptation">Human–AI Co-Adaptation: <span class="sub">Cognitive Autonomy, Psychological Well-Being, and Protective AI</span></h2>
 <p class="people">Author · <b>Kim Phuc Tran</b></p>
 <p class="print">Springer · <span>ISBN 978-3-032-49486-3</span></p>
 </div>
@@ -179,7 +195,7 @@ footer a{color:var(--green);white-space:nowrap}
 </svg></div>
 <div class="record">
 <div class="meta"><span class="status">Forthcoming</span><time datetime="2027">24 May 2027</time></div>
-<h2 id="book-reliable-ai-systems">Reliable AI Systems: <span class="sub">Federated, Explainable, and Physics-informed Intelligence</span></h2>
+<h2 lang="en" id="book-reliable-ai-systems">Reliable AI Systems: <span class="sub">Federated, Explainable, and Physics-informed Intelligence</span></h2>
 <p class="people">Editor · <b>Kim Phuc Tran</b></p>
 <p class="print">Springer · <span>ISBN 978-3-032-48405-5</span></p>
 </div>
@@ -201,7 +217,7 @@ footer a{color:var(--green);white-space:nowrap}
 </svg></div>
 <div class="record">
 <div class="meta"><span class="status">Published</span><time datetime="2026">2026</time></div>
-<h2 id="book-explainable-anomalies">Human-Centered Explainable Anomaly Detection for Smart Manufacturing in Industry 5.0: <span class="sub">Theories, Applications and Case Studies</span></h2>
+<h2 lang="en" id="book-explainable-anomalies">Human-Centered Explainable Anomaly Detection for Smart Manufacturing in Industry 5.0: <span class="sub">Theories, Applications and Case Studies</span></h2>
 <p class="people">Editor · <b>Kim Phuc Tran</b></p>
 <p class="print">Springer · <span>ISBN 978-3-032-13656-5</span></p>
 </div>
@@ -223,7 +239,7 @@ footer a{color:var(--green);white-space:nowrap}
 </svg></div>
 <div class="record">
 <div class="meta"><span class="status">Published</span><time datetime="2025">2025</time></div>
-<h2 id="book-industry-5">Computational Techniques for Smart Manufacturing in Industry 5.0: <span class="sub">Methods and Applications</span></h2>
+<h2 lang="en" id="book-industry-5">Computational Techniques for Smart Manufacturing in Industry 5.0: <span class="sub">Methods and Applications</span></h2>
 <p class="people">Editors · <b>Kim Phuc Tran, Zhenglei He</b></p>
 <p class="print">CRC Press · <span>ISBN 978-1-032-50620-3</span></p>
 </div>
@@ -245,7 +261,7 @@ footer a{color:var(--green);white-space:nowrap}
 </svg></div>
 <div class="record">
 <div class="meta"><span class="status">Published</span><time datetime="2024">2024</time></div>
-<h2 id="book-safety-reliability">Artificial Intelligence for Safety and Reliability Engineering: <span class="sub">Methods, Applications, and Challenges</span></h2>
+<h2 lang="en" id="book-safety-reliability">Artificial Intelligence for Safety and Reliability Engineering: <span class="sub">Methods, Applications, and Challenges</span></h2>
 <p class="people">Editor · <b>Kim Phuc Tran</b></p>
 <p class="print">Springer · <span>ISBN 978-3-031-71494-8</span></p>
 </div>
@@ -267,7 +283,7 @@ footer a{color:var(--green);white-space:nowrap}
 </svg></div>
 <div class="record">
 <div class="meta"><span class="status">Published</span><time datetime="2024">2024</time></div>
-<h2 id="book-saseiot-2023">The Seventh International Conference on Safety and Security with IoT: <span class="sub">SaSeIoT 2023</span></h2>
+<h2 lang="en" id="book-saseiot-2023">The Seventh International Conference on Safety and Security with IoT: <span class="sub">SaSeIoT 2023</span></h2>
 <p class="people">Editors · <b>Kim Phuc Tran, Shujun Li, Cédric Heuchenne, Thu Huong Truong</b></p>
 <p class="print">Springer · <span>ISBN 978-3-031-53027-2</span></p>
 </div>
@@ -289,7 +305,7 @@ footer a{color:var(--green);white-space:nowrap}
 </svg></div>
 <div class="record">
 <div class="meta"><span class="status">Published</span><time datetime="2023">2023</time></div>
-<h2 id="book-smart-manufacturing">Artificial Intelligence for Smart Manufacturing: <span class="sub">Methods, Applications, and Challenges</span></h2>
+<h2 lang="en" id="book-smart-manufacturing">Artificial Intelligence for Smart Manufacturing: <span class="sub">Methods, Applications, and Challenges</span></h2>
 <p class="people">Editor · <b>Kim Phuc Tran</b></p>
 <p class="print">Springer · <span>ISBN 978-3-031-30509-2</span></p>
 </div>
@@ -311,7 +327,7 @@ footer a{color:var(--green);white-space:nowrap}
 </svg></div>
 <div class="record">
 <div class="meta"><span class="status">Published</span><time datetime="2022">2022</time></div>
-<h2 id="book-graphical-models">Machine Learning and Probabilistic Graphical Models for Decision Support Systems</h2>
+<h2 lang="en" id="book-graphical-models">Machine Learning and Probabilistic Graphical Models for Decision Support Systems</h2>
 <p class="people">Editor · <b>Kim Phuc Tran</b></p>
 <p class="print">CRC Press · <span>ISBN 978-1-032-03948-0</span></p>
 </div>
@@ -333,7 +349,7 @@ footer a{color:var(--green);white-space:nowrap}
 </svg></div>
 <div class="record">
 <div class="meta"><span class="status">Published</span><time datetime="2022">2022</time></div>
-<h2 id="book-control-charts">Control Charts and Machine Learning for Anomaly Detection in Manufacturing</h2>
+<h2 lang="en" id="book-control-charts">Control Charts and Machine Learning for Anomaly Detection in Manufacturing</h2>
 <p class="people">Editor · <b>Kim Phuc Tran</b></p>
 <p class="print">Springer · <span>ISBN 978-3-030-83818-8</span></p>
 </div>
@@ -358,15 +374,166 @@ footer a{color:var(--green);white-space:nowrap}
 </div>
 <script>
 (function(){
+
+// All translations are local so the saved HTML also works offline.
+const strings={
+  "Language": ["Langue","Ngôn ngữ","Taal"],
+  "All books": ["Tous les livres","Tất cả sách","Alle boeken"],
+  "Editor": ["Sous la direction de","Chủ biên","Redacteur"],
+  "Editors": ["Sous la direction de","Đồng chủ biên","Redacteuren"],
+  "Author": ["Auteur","Tác giả","Auteur"],
+  "28 February 2027": ["28 février 2027","28 tháng 2 năm 2027","28 februari 2027"],
+  "24 May 2027": ["24 mai 2027","24 tháng 5 năm 2027","24 mei 2027"],
+  "Forthcoming": ["À paraître","Sắp xuất bản","Te verschijnen"],
+  "Books & companion labs": ["Livres et ateliers pratiques","Sách và bài thực hành","Boeken en practica"],
+  "Explore books by Kim Phuc Tran and collaborators through interactive teaching experiments in AI, reliability and engineering.": ["Découvrez les livres de Kim Phuc Tran et de ses collaborateurs grâce à des expériences interactives en IA, fiabilité et ingénierie.","Khám phá sách của Kim Phuc Tran và cộng sự qua các bài thực hành tương tác về AI, độ tin cậy và kỹ thuật.","Verken de boeken van Kim Phuc Tran en zijn collega’s via interactieve practica over AI, betrouwbaarheid en techniek."],
+  "Skip to books": ["Aller aux livres","Đến danh mục sách","Naar de boeken"],
+  "External links": ["Liens externes","Liên kết ngoài","Externe links"],
+  "Academic Profile": ["Profil universitaire","Hồ sơ học thuật","Academisch profiel"],
+  "Books": ["Livres","Sách","Boeken"],
+  "& companion labs": ["et ateliers pratiques","và bài thực hành","en practica"],
+  "Run an experiment in your browser. Each book has its own GitHub repository with the Python model, tests and exercises.": ["Réalisez une expérience dans votre navigateur. Chaque livre dispose de son propre dépôt GitHub contenant le modèle Python, les tests et les exercices.","Thực hiện thí nghiệm ngay trên trình duyệt. Mỗi cuốn sách có một kho GitHub riêng với mô hình Python, mã kiểm thử và bài tập.","Voer een experiment uit in je browser. Elk boek heeft een eigen GitHub-repository met het Python-model, de tests en de oefeningen."],
+  "Browse books": ["Parcourir les livres","Xem danh mục sách","Boeken bekijken"],
+  "Publication status": ["État de publication","Trạng thái xuất bản","Publicatiestatus"],
+  "Published": ["Parus","Đã xuất bản","Verschenen"],
+  "Title, topic, name or ISBN": ["Titre, thème, nom ou ISBN","Tên sách, chủ đề, họ tên hoặc ISBN","Titel, onderwerp, naam of ISBN"],
+  "Search by title, topic, name or ISBN": ["Rechercher par titre, thème, nom ou ISBN","Tìm theo tên sách, chủ đề, họ tên hoặc ISBN","Zoeken op titel, onderwerp, naam of ISBN"],
+  "Search results": ["Résultats de recherche","Kết quả tìm kiếm","Zoekresultaten"],
+  "Published books": ["Livres parus","Sách đã xuất bản","Verschenen boeken"],
+  "Forthcoming books": ["Livres à paraître","Sách sắp xuất bản","Te verschijnen boeken"],
+  "In focus · Two new Springer titles": ["À la une · Deux nouveautés Springer","Tiêu điểm · Hai đầu sách mới của Springer","Uitgelicht · Twee nieuwe titels van Springer"],
+  "{0} books": ["{0} livres","{0} cuốn sách","{0} boeken"],
+  "{0} of {1} books": ["{0} sur {1} livres","{0} trên {1} cuốn sách","{0} van {1} boeken"],
+  "Open lab": ["Ouvrir l’atelier","Mở bài thực hành","Practicum openen"],
+  "Open lab for": ["Ouvrir l’atelier du livre","Mở bài thực hành cho sách","Practicum openen voor"],
+  "GitHub repository for": ["Dépôt GitHub du livre","Kho GitHub của sách","GitHub-repository voor"],
+  "Publisher record for": ["Notice de l’éditeur pour","Thông tin từ nhà xuất bản về sách","Uitgeversinformatie over"],
+  "Publisher": ["Éditeur","Nhà xuất bản","Uitgever"],
+  "No books match your search.": ["Aucun livre ne correspond à votre recherche.","Không tìm thấy sách phù hợp.","Geen boeken gevonden."],
+  "Clear search and filters": ["Effacer la recherche et les filtres","Xóa tìm kiếm và bộ lọc","Zoekopdracht en filters wissen"],
+  "These teaching labs use synthetic examples. Each publisher’s catalogue gives the bibliographic record and information about access to the book.": ["Ces ateliers pédagogiques utilisent des exemples simulés. Le catalogue de chaque éditeur fournit la notice bibliographique et les modalités d’accès au livre.","Các bài thực hành sử dụng ví dụ mô phỏng. Danh mục của từng nhà xuất bản cung cấp thông tin thư mục và cách truy cập sách.","Deze practica gebruiken gesimuleerde voorbeelden. In de catalogus van elke uitgever vind je de bibliografische gegevens en informatie over toegang tot het boek."],
+  "Back to top ↑": ["Haut de page ↑","Về đầu trang ↑","Terug naar boven ↑"],
+  "Common failures": ["Défaillances de cause commune","Sự cố do nguyên nhân chung","Storingen met een gemeenschappelijke oorzaak"],
+  "When do extra channels stop improving reliability?": ["Quand l’ajout de voies cesse-t-il d’améliorer la fiabilité ?","Khi nào việc tăng số kênh không còn cải thiện độ tin cậy?","Wanneer verbeteren extra kanalen de betrouwbaarheid niet meer?"],
+  "An inspection system calls for a review when enough channels flag a lot. Compare voting rules as an increasing share of errors comes from a fault that affects every channel.": ["Un système de contrôle demande de réexaminer un lot quand suffisamment de voies le signalent. Comparez les règles de vote à mesure que la part des erreurs dues à une défaillance commune à toutes les voies augmente.","Hệ thống yêu cầu kiểm tra lại một lô hàng khi có đủ số kênh cảnh báo. Hãy so sánh các quy tắc biểu quyết khi tỷ lệ lỗi do một sự cố chung ảnh hưởng đến mọi kênh tăng lên.","Een inspectiesysteem vraagt om een hercontrole zodra voldoende kanalen een partij als verdacht aanmerken. Vergelijk de stemregels naarmate meer fouten voortkomen uit een storing die alle kanalen treft."],
+  "Inspection policy": ["Politique de contrôle","Chính sách kiểm tra","Inspectiebeleid"],
+  "Which lots should get the last inspection slots?": ["Quels lots faut-il contrôler en priorité avec les derniers créneaux disponibles ?","Nên dành những lượt kiểm tra cuối cùng cho lô hàng nào?","Welke partijen krijgen de laatste beschikbare inspectieplaatsen?"],
+  "Nine lots differ in defect probability, inspection cost and the consequences of release. Compare ranking by probability with ranking by expected savings.": ["Neuf lots diffèrent par la probabilité de défaut, le coût de contrôle et les conséquences d’une mise en circulation. Comparez le classement par probabilité de défaut au classement par économies attendues.","Chín lô hàng có xác suất lỗi, chi phí kiểm tra và hậu quả khi xuất hàng khác nhau. Hãy so sánh cách xếp hạng theo xác suất lỗi với cách xếp hạng theo mức tiết kiệm kỳ vọng.","Negen partijen verschillen in de kans op een defect, de inspectiekosten en de gevolgen van vrijgave. Vergelijk de rangschikking op de kans op een defect met die op de verwachte besparing."],
+  "Production scheduling": ["Ordonnancement de la production","Lập lịch sản xuất","Productieplanning"],
+  "How much delay would you accept to space out heavy jobs?": ["Quel retard accepteriez-vous pour espacer les tâches pénibles ?","Bạn chấp nhận chậm bao lâu để giãn cách các công việc nặng?","Hoeveel vertraging accepteer je om zware taken te spreiden?"],
+  "Six orders share a workstation. Each change of product family takes time. Enumerate all 720 schedules and compare the best in each class of consecutive heavy jobs.": ["Six commandes passent par un même poste de travail. Chaque changement de famille de produits prend du temps. Examinez les 720 séquences possibles et comparez la meilleure pour chaque nombre de paires de tâches pénibles consécutives.","Sáu đơn hàng dùng chung một trạm làm việc. Mỗi lần chuyển nhóm sản phẩm đều mất thời gian. Hãy xét cả 720 lịch và so sánh lịch tốt nhất ứng với từng số cặp công việc nặng liên tiếp.","Zes orders delen één werkstation. Elke wissel van productfamilie kost tijd. Bekijk alle 720 planningen en vergelijk de beste planning voor elk aantal opeenvolgende paren zware taken."],
+  "Statistical process control": ["Maîtrise statistique des procédés","Kiểm soát quá trình bằng thống kê","Statistische procesbeheersing"],
+  "Which chart detects a small change sooner?": ["Quelle carte détecte le plus vite un petit décalage ?","Biểu đồ nào phát hiện dịch chuyển nhỏ sớm hơn?","Welke regelkaart ontdekt een kleine verschuiving eerder?"],
+  "A production measurement shifts upwards. Follow a one-sided Shewhart chart and a cumulative sum chart on paired synthetic streams. Each trial stops at 2,000 observations at the latest.": ["Une mesure de production se décale vers le haut. Suivez une carte de Shewhart unilatérale et une carte des sommes cumulées sur des séries simulées appariées. Chaque essai s’arrête au plus tard à la 2 000ᵉ observation.","Một đại lượng đo trong sản xuất dịch chuyển lên trên. Theo dõi biểu đồ Shewhart một phía và biểu đồ tổng tích lũy trên các chuỗi dữ liệu mô phỏng ghép cặp. Mỗi lần thử dừng chậm nhất ở quan sát thứ 2.000.","Een procesmeting verschuift omhoog. Volg een eenzijdige Shewhartkaart en een cumulatieve somkaart op gepaarde gesimuleerde meetreeksen. Elke proef stopt uiterlijk bij de 2.000e waarneming."],
+  "Explainable monitoring": ["Surveillance explicable","Giám sát có thể giải thích","Uitlegbare bewaking"],
+  "Is the motor faulty or just carrying a heavier load?": ["Le moteur est-il défectueux ou simplement plus sollicité ?","Động cơ bị hỏng hay chỉ đang chịu tải cao hơn?","Is de motor defect of alleen zwaarder belast?"],
+  "Temperature and vibration both depend on motor load. Score each reading against a fixed baseline, then account for the actual load. Each squared residual contributes points to the alert.": ["La température et les vibrations dépendent toutes deux de la charge du moteur. Évaluez chaque relevé par rapport à une référence fixe, puis tenez compte de la charge réelle. Chaque résidu au carré contribue au score d’alerte.","Nhiệt độ và độ rung đều phụ thuộc vào tải của động cơ. Chấm điểm từng phép đo theo mốc cố định, sau đó xét tải thực tế. Bình phương của mỗi phần dư đóng góp vào điểm cảnh báo.","Temperatuur en trillingen hangen beide af van de motorbelasting. Beoordeel elke meting ten opzichte van een vaste referentie en houd daarna rekening met de werkelijke belasting. Elk gekwadrateerd residu draagt bij aan de alarmscore."],
+  "Bayesian evidence": ["Inférence bayésienne","Suy luận Bayes","Bayesiaanse bewijskracht"],
+  "What is a second sensor reading worth?": ["Que vaut une mesure fournie par un second capteur ?","Phép đo từ cảm biến thứ hai đáng giá bao nhiêu?","Hoeveel is een meting van een tweede sensor waard?"],
+  "Sensor A has raised an alarm. Sensor B sometimes copies A, and otherwise takes an independent reading given the defect state. Find the highest fee worth paying for the new information.": ["Le capteur A a déclenché une alarme. Le capteur B copie parfois A. Sinon, sachant si un défaut est présent ou non, sa mesure est indépendante de celle de A. Déterminez le prix maximal à payer pour cette information supplémentaire.","Cảm biến A đã báo động. Đôi khi cảm biến B sao chép kết quả của A. Trong những lần còn lại, với cùng trạng thái có lỗi hoặc không có lỗi, phép đo của B độc lập với A. Hãy tìm mức phí tối đa đáng trả cho thông tin mới.","Sensor A heeft alarm geslagen. Sensor B neemt soms de uitkomst van A over. Anders meet B onafhankelijk van A, gegeven de aan- of afwezigheid van een defect. Bepaal het hoogste bedrag dat de extra informatie waard is."],
+  "Assistance and retention": ["Assistance et mémorisation","Hỗ trợ và ghi nhớ","Ondersteuning en kennisbehoud"],
+  "What can a trainee diagnose after AI support ends?": ["Que sait diagnostiquer un apprenant une fois l’aide de l’IA retirée ?","Khi không còn AI hỗ trợ, người học có thể chẩn đoán được gì?","Wat kan een cursist nog diagnosticeren als de AI-hulp stopt?"],
+  "A technician practises one four-way diagnosis per day. Direct advice and guided attempts can both help today. Compare the four schedules after a break and on unfamiliar equipment.": ["Chaque jour, un technicien s’exerce à choisir un diagnostic parmi quatre. Un conseil direct et un essai guidé peuvent tous deux l’aider sur le moment. Comparez les quatre programmes après une pause et sur un matériel inconnu.","Mỗi ngày, một kỹ thuật viên luyện chẩn đoán một ca với bốn lựa chọn. Cả lời khuyên trực tiếp và việc tự thử có hướng dẫn đều có thể giúp ích ngay lúc đó. Hãy so sánh bốn lịch luyện tập sau một thời gian nghỉ và khi dùng thiết bị lạ.","Een technicus oefent dagelijks met één diagnose uit vier mogelijkheden. Zowel direct advies als een begeleide poging kan op dat moment helpen. Vergelijk de vier oefenschema’s na een pauze en op onbekende apparatuur."],
+  "Federated thermal prediction": ["Prévision thermique fédérée","Dự báo nhiệt độ bằng học liên kết","Gefedereerde temperatuurvoorspelling"],
+  "Will a temperature model travel to a warmer factory?": ["Un modèle de température reste-t-il valable dans une usine plus chaude ?","Mô hình dự báo nhiệt độ có dùng được ở nhà máy nóng hơn không?","Werkt een temperatuurmodel ook in een warmere fabriek?"],
+  "Three sites share regression summaries to fit two models for the next minute. At a fourth site, change the air temperature or cooling rate and compare each model with carrying the last reading forward.": ["Trois sites partagent des statistiques de régression pour ajuster deux modèles de prévision à une minute. Sur un quatrième site, modifiez la température de l’air ou la vitesse de refroidissement et comparez chaque modèle à une prévision qui reprend la dernière mesure.","Ba cơ sở chia sẻ các thống kê tóm tắt của hồi quy để ước lượng hai mô hình dự báo cho phút tiếp theo. Tại cơ sở thứ tư, thay đổi nhiệt độ không khí hoặc tốc độ làm mát và so sánh từng mô hình với dự báo giữ nguyên giá trị đo gần nhất.","Drie locaties delen samenvattende regressiestatistieken om twee modellen voor de volgende minuut te schatten. Verander op een vierde locatie de luchttemperatuur of de koelsnelheid en vergelijk elk model met een voorspelling die de laatste meting overneemt."],
+  "Sensor outages": ["Interruptions des transmissions","Gián đoạn tín hiệu cảm biến","Uitval van sensorsignalen"],
+  "How often will a sensor go silent for four seconds?": ["À quelle fréquence un capteur cesse-t-il d’émettre pendant quatre secondes ?","Cảm biến mất tín hiệu trong bốn giây với tần suất nào?","Hoe vaak valt het signaal van een sensor vier seconden weg?"],
+  "A sensor reports once a second. A link can lose the same average number of packets in scattered misses or long bursts. Compare the risk of a gap within two minutes.": ["Un capteur transmet une mesure par seconde. Une liaison peut perdre le même nombre moyen de paquets par pertes isolées ou par longues rafales. Comparez le risque d’interruption sur deux minutes.","Cảm biến gửi dữ liệu mỗi giây một lần. Đường truyền có thể mất cùng một số gói tin trung bình, dù mất rải rác hay liên tiếp thành đợt dài. Hãy so sánh nguy cơ gián đoạn trong hai phút.","Een sensor verstuurt elke seconde een meting. Een verbinding kan gemiddeld evenveel pakketten verliezen bij losse verliezen als bij lange reeksen. Vergelijk het risico op een onderbreking binnen twee minuten."],
+  "Books & companion labs · Kim Phuc Tran": ["Livres et ateliers pratiques · Kim Phuc Tran","Sách và bài thực hành · Kim Phuc Tran","Boeken en practica · Kim Phuc Tran"],
+  "Editor ·": ["Sous la direction de ·","Chủ biên ·","Redacteur ·"],
+  "Editors ·": ["Sous la direction de ·","Đồng chủ biên ·","Redacteuren ·"],
+  "Author ·": ["Auteur ·","Tác giả ·","Auteur ·"],
+  "Open lab for Human–AI Co-Adaptation, 2027": ["Ouvrir l’atelier du livre Human–AI Co-Adaptation, 2027","Mở bài thực hành cho sách Human–AI Co-Adaptation, 2027","Practicum openen voor Human–AI Co-Adaptation, 2027"],
+  "GitHub repository for Human–AI Co-Adaptation, 2027": ["Dépôt GitHub du livre Human–AI Co-Adaptation, 2027","Kho GitHub của sách Human–AI Co-Adaptation, 2027","GitHub-repository voor Human–AI Co-Adaptation, 2027"],
+  "Publisher record for Human–AI Co-Adaptation, 2027": ["Notice de l’éditeur pour Human–AI Co-Adaptation, 2027","Thông tin từ nhà xuất bản về sách Human–AI Co-Adaptation, 2027","Uitgeversinformatie over Human–AI Co-Adaptation, 2027"],
+  "Open lab for Reliable AI Systems, 2027": ["Ouvrir l’atelier du livre Reliable AI Systems, 2027","Mở bài thực hành cho sách Reliable AI Systems, 2027","Practicum openen voor Reliable AI Systems, 2027"],
+  "GitHub repository for Reliable AI Systems, 2027": ["Dépôt GitHub du livre Reliable AI Systems, 2027","Kho GitHub của sách Reliable AI Systems, 2027","GitHub-repository voor Reliable AI Systems, 2027"],
+  "Publisher record for Reliable AI Systems, 2027": ["Notice de l’éditeur pour Reliable AI Systems, 2027","Thông tin từ nhà xuất bản về sách Reliable AI Systems, 2027","Uitgeversinformatie over Reliable AI Systems, 2027"],
+  "Open lab for Human-Centered Explainable Anomaly Detection for Smart Manufacturing in Industry 5.0, 2026": ["Ouvrir l’atelier du livre Human-Centered Explainable Anomaly Detection for Smart Manufacturing in Industry 5.0, 2026","Mở bài thực hành cho sách Human-Centered Explainable Anomaly Detection for Smart Manufacturing in Industry 5.0, 2026","Practicum openen voor Human-Centered Explainable Anomaly Detection for Smart Manufacturing in Industry 5.0, 2026"],
+  "GitHub repository for Human-Centered Explainable Anomaly Detection for Smart Manufacturing in Industry 5.0, 2026": ["Dépôt GitHub du livre Human-Centered Explainable Anomaly Detection for Smart Manufacturing in Industry 5.0, 2026","Kho GitHub của sách Human-Centered Explainable Anomaly Detection for Smart Manufacturing in Industry 5.0, 2026","GitHub-repository voor Human-Centered Explainable Anomaly Detection for Smart Manufacturing in Industry 5.0, 2026"],
+  "Publisher record for Human-Centered Explainable Anomaly Detection for Smart Manufacturing in Industry 5.0, 2026": ["Notice de l’éditeur pour Human-Centered Explainable Anomaly Detection for Smart Manufacturing in Industry 5.0, 2026","Thông tin từ nhà xuất bản về sách Human-Centered Explainable Anomaly Detection for Smart Manufacturing in Industry 5.0, 2026","Uitgeversinformatie over Human-Centered Explainable Anomaly Detection for Smart Manufacturing in Industry 5.0, 2026"],
+  "Open lab for Computational Techniques for Smart Manufacturing in Industry 5.0, 2025": ["Ouvrir l’atelier du livre Computational Techniques for Smart Manufacturing in Industry 5.0, 2025","Mở bài thực hành cho sách Computational Techniques for Smart Manufacturing in Industry 5.0, 2025","Practicum openen voor Computational Techniques for Smart Manufacturing in Industry 5.0, 2025"],
+  "GitHub repository for Computational Techniques for Smart Manufacturing in Industry 5.0, 2025": ["Dépôt GitHub du livre Computational Techniques for Smart Manufacturing in Industry 5.0, 2025","Kho GitHub của sách Computational Techniques for Smart Manufacturing in Industry 5.0, 2025","GitHub-repository voor Computational Techniques for Smart Manufacturing in Industry 5.0, 2025"],
+  "Publisher record for Computational Techniques for Smart Manufacturing in Industry 5.0, 2025": ["Notice de l’éditeur pour Computational Techniques for Smart Manufacturing in Industry 5.0, 2025","Thông tin từ nhà xuất bản về sách Computational Techniques for Smart Manufacturing in Industry 5.0, 2025","Uitgeversinformatie over Computational Techniques for Smart Manufacturing in Industry 5.0, 2025"],
+  "Open lab for Artificial Intelligence for Safety and Reliability Engineering, 2024": ["Ouvrir l’atelier du livre Artificial Intelligence for Safety and Reliability Engineering, 2024","Mở bài thực hành cho sách Artificial Intelligence for Safety and Reliability Engineering, 2024","Practicum openen voor Artificial Intelligence for Safety and Reliability Engineering, 2024"],
+  "GitHub repository for Artificial Intelligence for Safety and Reliability Engineering, 2024": ["Dépôt GitHub du livre Artificial Intelligence for Safety and Reliability Engineering, 2024","Kho GitHub của sách Artificial Intelligence for Safety and Reliability Engineering, 2024","GitHub-repository voor Artificial Intelligence for Safety and Reliability Engineering, 2024"],
+  "Publisher record for Artificial Intelligence for Safety and Reliability Engineering, 2024": ["Notice de l’éditeur pour Artificial Intelligence for Safety and Reliability Engineering, 2024","Thông tin từ nhà xuất bản về sách Artificial Intelligence for Safety and Reliability Engineering, 2024","Uitgeversinformatie over Artificial Intelligence for Safety and Reliability Engineering, 2024"],
+  "Open lab for The Seventh International Conference on Safety and Security with IoT, 2024": ["Ouvrir l’atelier du livre The Seventh International Conference on Safety and Security with IoT, 2024","Mở bài thực hành cho sách The Seventh International Conference on Safety and Security with IoT, 2024","Practicum openen voor The Seventh International Conference on Safety and Security with IoT, 2024"],
+  "GitHub repository for The Seventh International Conference on Safety and Security with IoT, 2024": ["Dépôt GitHub du livre The Seventh International Conference on Safety and Security with IoT, 2024","Kho GitHub của sách The Seventh International Conference on Safety and Security with IoT, 2024","GitHub-repository voor The Seventh International Conference on Safety and Security with IoT, 2024"],
+  "Publisher record for The Seventh International Conference on Safety and Security with IoT, 2024": ["Notice de l’éditeur pour The Seventh International Conference on Safety and Security with IoT, 2024","Thông tin từ nhà xuất bản về sách The Seventh International Conference on Safety and Security with IoT, 2024","Uitgeversinformatie over The Seventh International Conference on Safety and Security with IoT, 2024"],
+  "Open lab for Artificial Intelligence for Smart Manufacturing, 2023": ["Ouvrir l’atelier du livre Artificial Intelligence for Smart Manufacturing, 2023","Mở bài thực hành cho sách Artificial Intelligence for Smart Manufacturing, 2023","Practicum openen voor Artificial Intelligence for Smart Manufacturing, 2023"],
+  "GitHub repository for Artificial Intelligence for Smart Manufacturing, 2023": ["Dépôt GitHub du livre Artificial Intelligence for Smart Manufacturing, 2023","Kho GitHub của sách Artificial Intelligence for Smart Manufacturing, 2023","GitHub-repository voor Artificial Intelligence for Smart Manufacturing, 2023"],
+  "Publisher record for Artificial Intelligence for Smart Manufacturing, 2023": ["Notice de l’éditeur pour Artificial Intelligence for Smart Manufacturing, 2023","Thông tin từ nhà xuất bản về sách Artificial Intelligence for Smart Manufacturing, 2023","Uitgeversinformatie over Artificial Intelligence for Smart Manufacturing, 2023"],
+  "Open lab for Machine Learning and Probabilistic Graphical Models for Decision Support Systems, 2022": ["Ouvrir l’atelier du livre Machine Learning and Probabilistic Graphical Models for Decision Support Systems, 2022","Mở bài thực hành cho sách Machine Learning and Probabilistic Graphical Models for Decision Support Systems, 2022","Practicum openen voor Machine Learning and Probabilistic Graphical Models for Decision Support Systems, 2022"],
+  "GitHub repository for Machine Learning and Probabilistic Graphical Models for Decision Support Systems, 2022": ["Dépôt GitHub du livre Machine Learning and Probabilistic Graphical Models for Decision Support Systems, 2022","Kho GitHub của sách Machine Learning and Probabilistic Graphical Models for Decision Support Systems, 2022","GitHub-repository voor Machine Learning and Probabilistic Graphical Models for Decision Support Systems, 2022"],
+  "Publisher record for Machine Learning and Probabilistic Graphical Models for Decision Support Systems, 2022": ["Notice de l’éditeur pour Machine Learning and Probabilistic Graphical Models for Decision Support Systems, 2022","Thông tin từ nhà xuất bản về sách Machine Learning and Probabilistic Graphical Models for Decision Support Systems, 2022","Uitgeversinformatie over Machine Learning and Probabilistic Graphical Models for Decision Support Systems, 2022"],
+  "Open lab for Control Charts and Machine Learning for Anomaly Detection in Manufacturing, 2022": ["Ouvrir l’atelier du livre Control Charts and Machine Learning for Anomaly Detection in Manufacturing, 2022","Mở bài thực hành cho sách Control Charts and Machine Learning for Anomaly Detection in Manufacturing, 2022","Practicum openen voor Control Charts and Machine Learning for Anomaly Detection in Manufacturing, 2022"],
+  "GitHub repository for Control Charts and Machine Learning for Anomaly Detection in Manufacturing, 2022": ["Dépôt GitHub du livre Control Charts and Machine Learning for Anomaly Detection in Manufacturing, 2022","Kho GitHub của sách Control Charts and Machine Learning for Anomaly Detection in Manufacturing, 2022","GitHub-repository voor Control Charts and Machine Learning for Anomaly Detection in Manufacturing, 2022"],
+  "Publisher record for Control Charts and Machine Learning for Anomaly Detection in Manufacturing, 2022": ["Notice de l’éditeur pour Control Charts and Machine Learning for Anomaly Detection in Manufacturing, 2022","Thông tin từ nhà xuất bản về sách Control Charts and Machine Learning for Anomaly Detection in Manufacturing, 2022","Uitgeversinformatie over Control Charts and Machine Learning for Anomaly Detection in Manufacturing, 2022"]
+};
+const language=document.getElementById('language');
+const supported=['en','fr','vi','nl'];
+const preference='kpt-lab-language';
+const requested=new URL(location.href).searchParams.get('lang');
+let saved='';
+try{saved=localStorage.getItem(preference)}catch{}
+let locale=[requested,saved,'en'].find(code=>supported.includes(code));
+function t(key,...args){
+ const translated=strings[key]?.[supported.indexOf(locale)-1]??key;
+ return args.length ? translated.replace(/\{(\d+)\}/g,(_,i)=>args[i]) : translated;
+}
+// Keep the English originals for repeated switches without rebuilding the page.
+const localize=[];
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+for(let node=walker.nextNode();node;node=walker.nextNode()){
+ const raw=node.data,key=raw.trim();
+ if(Object.hasOwn(strings,key))localize.push(()=>{node.data=raw.replace(key,t(key))});
+}
+for(const node of document.querySelectorAll('[aria-label],[placeholder],meta[name="description"],title')){
+ for(const attr of ['aria-label','placeholder','content']){
+  const original=node.getAttribute(attr);
+  if(original && Object.hasOwn(strings,original))localize.push(()=>node.setAttribute(attr,t(original)));
+ }
+}
+const originalTitle=document.title;
+const related=Array.from(document.querySelectorAll('a[href^="https://kimphuctran.github.io/"]'),a=>[a,a.href]);
+function setLanguage(next,manual=false){
+ locale=next;
+ language.value=locale;
+ document.documentElement.lang=locale;
+ document.title=t(originalTitle);
+ localize.forEach(update=>update());
+ if(manual||supported.includes(requested)){
+  try{localStorage.setItem(preference,locale)}catch{}
+ }
+ if(manual){
+  try{
+   const url=new URL(location.href);
+   url.searchParams.set('lang',locale);
+   history.replaceState(history.state,'',url);
+  }catch{}
+ }
+ related.forEach(([a,original])=>{
+  const url=new URL(original);
+  if(manual||locale!=='en'||supported.includes(requested))url.searchParams.set('lang',locale);
+  a.href=url.href;
+ });
+ redraw();
+}
+language.addEventListener('change',()=>setLanguage(language.value,true));
+
 const books=Array.from(document.querySelectorAll('.book'));
 const filters=Array.from(document.querySelectorAll('[data-filter]'));
 const field=document.getElementById('search');
 let active='All';
 function simplify(value){
- return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ return value.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 }
+const searchKeys={"safety-reliability":["Common failures","When do extra channels stop improving reliability?","An inspection system calls for a review when enough channels flag a lot. Compare voting rules as an increasing share of errors comes from a fault that affects every channel."],"smart-manufacturing":["Inspection policy","Which lots should get the last inspection slots?","Nine lots differ in defect probability, inspection cost and the consequences of release. Compare ranking by probability with ranking by expected savings."],"industry-5":["Production scheduling","How much delay would you accept to space out heavy jobs?","Six orders share a workstation. Each change of product family takes time. Enumerate all 720 schedules and compare the best in each class of consecutive heavy jobs."],"control-charts":["Statistical process control","Which chart detects a small change sooner?","A production measurement shifts upwards. Follow a one-sided Shewhart chart and a cumulative sum chart on paired synthetic streams. Each trial stops at 2,000 observations at the latest."],"explainable-anomalies":["Explainable monitoring","Is the motor faulty or just carrying a heavier load?","Temperature and vibration both depend on motor load. Score each reading against a fixed baseline, then account for the actual load. Each squared residual contributes points to the alert."],"graphical-models":["Bayesian evidence","What is a second sensor reading worth?","Sensor A has raised an alarm. Sensor B sometimes copies A, and otherwise takes an independent reading given the defect state. Find the highest fee worth paying for the new information."],"human-ai-co-adaptation":["Assistance and retention","What can a trainee diagnose after AI support ends?","A technician practises one four-way diagnosis per day. Direct advice and guided attempts can both help today. Compare the four schedules after a break and on unfamiliar equipment."],"reliable-ai-systems":["Federated thermal prediction","Will a temperature model travel to a warmer factory?","Three sites share regression summaries to fit two models for the next minute. At a fourth site, change the air temperature or cooling rate and compare each model with carrying the last reading forward."],"saseiot-2023":["Sensor outages","How often will a sensor go silent for four seconds?","A sensor reports once a second. A link can lose the same average number of packets in scattered misses or long bursts. Compare the risk of a gap within two minutes."]};
 const searchText=books.map(function(book){
- const plain=simplify(book.innerText+' '+book.dataset.keywords+' '+book.dataset.slug);
+ const terms=(searchKeys[book.dataset.slug]||[]).flatMap(key=>strings[key]).join(' ');
+ const plain=simplify(terms+' '+book.innerText+' '+book.dataset.keywords+' '+book.dataset.slug);
  return ' '+plain+' '+simplify(book.dataset.keywords.replace(/-/g,''));
 });
 function apply(){
@@ -379,14 +546,15 @@ function apply(){
   if(show) count++;
  });
  filters.forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.filter===active))});
- document.getElementById('count').textContent=count===books.length?books.length+' books':count+' of '+books.length+' books';
+ document.getElementById('count').textContent=count===books.length?t('{0} books',books.length):t('{0} of {1} books',count,books.length);
  document.getElementById('empty').hidden=count>0;
- document.getElementById('label').textContent=query?'Search results':active==='Published'?'Published books':active==='Forthcoming'?'Forthcoming books':'In focus · Two new Springer titles';
+ document.getElementById('label').textContent=t(query?'Search results':active==='Published'?'Published books':active==='Forthcoming'?'Forthcoming books':'In focus · Two new Springer titles');
 }
 filters.forEach(function(button){button.addEventListener('click',function(){active=button.dataset.filter;apply()})});
 field.addEventListener('input',apply);
 document.getElementById('reset').addEventListener('click',function(){field.value='';active='All';apply();field.focus()});
-apply();
+function redraw(){apply()}
+setLanguage(locale);
 })();
 </script>
 </body>
