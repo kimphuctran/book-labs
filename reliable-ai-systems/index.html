@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reliable AI Systems: Federated, Explainable, and Physics-informed Intelligence · Companion lab</title>
 <link rel="canonical" href="https://kimphuctran.github.io/reliable-ai-systems/">
-<meta http-equiv="refresh" content="0; url=https://kimphuctran.github.io/reliable-ai-systems/">
+<noscript><meta http-equiv="refresh" content="0; url=https://kimphuctran.github.io/reliable-ai-systems/"></noscript>
+<script>
+  const destination = new URL(document.querySelector('link[rel="canonical"]').href);
+  const choice = new URLSearchParams(location.search).get('lang');
+  if (['en','fr','nl','vi'].includes(choice)) destination.searchParams.set('lang', choice);
+  destination.hash = location.hash;
+  location.replace(destination.href);
+</script>
 <style>
 body{margin:10vh auto;max-width:42rem;padding:0 6vw;background:#f7f5ef;color:#142d3b;font:1rem/1.6 system-ui,sans-serif}
 h1{font:normal 2.2rem/1.15 Georgia,serif}a{color:#006e67}

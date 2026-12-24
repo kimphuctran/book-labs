@@ -1,5 +1,7 @@
 # Books & companion labs
 
+**English** · [Français](README.fr.md) · [Nederlands](README.nl.md) · [Tiếng Việt](README.vi.md)
+
 [Kim Phuc Tran](https://sites.google.com/view/kim-phuc-tran) · GEMTEX, ENSAIT, Université de Lille
 
 [Explore the interactive catalogue](https://kimphuctran.github.io/book-labs/) · [BibTeX references](books.bib) · [Book metadata](books.json)
