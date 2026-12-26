@@ -6,7 +6,7 @@
 
 [Khám phá danh mục tương tác](https://kimphuctran.github.io/book-labs/?lang=vi) · [Trích dẫn BibTeX](books.bib) · [Dữ liệu thư mục](books.json)
 
-[Lý thuyết điều khiển tự động · 25 bài thực hành Python và các phép kiểm tra ổn định tương tác](https://kimphuctran.github.io/book-labs/automatic-control-theory/?lang=vi) · [GitHub](automatic-control-theory/README.vi.md)
+[Lý thuyết điều khiển tự động · 25 bài thực hành Python và các phép kiểm tra ổn định tương tác](https://kimphuctran.github.io/automatic-control-theory/?lang=vi) · [GitHub](https://github.com/kimphuctran/automatic-control-theory/blob/master/README.vi.md)
 
 Phép đo từ cảm biến thứ hai có giá trị bao nhiêu? Khi số lượt kiểm tra có hạn, nên ưu tiên những lô hàng nào? Học viên còn làm được gì khi ngừng dùng trợ lý AI? Hãy chọn một câu hỏi, thay đổi giả định rồi so sánh kết quả.
 

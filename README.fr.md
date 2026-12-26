@@ -6,7 +6,7 @@
 
 [Explorer le catalogue interactif](https://kimphuctran.github.io/book-labs/?lang=fr) · [Références BibTeX](books.bib) · [Métadonnées des ouvrages](books.json)
 
-[Théorie de la commande automatique · 25 TP Python et tests de stabilité interactifs](https://kimphuctran.github.io/book-labs/automatic-control-theory/?lang=fr) · [GitHub](automatic-control-theory/README.fr.md)
+[Théorie de la commande automatique · 25 TP Python et tests de stabilité interactifs](https://kimphuctran.github.io/automatic-control-theory/?lang=fr) · [GitHub](https://github.com/kimphuctran/automatic-control-theory/blob/master/README.fr.md)
 
 Quelle valeur a la mesure d’un deuxième capteur ? Quels lots contrôler en priorité lorsque les créneaux sont rares ? Que sait encore faire une personne en formation quand l’assistant se retire ? Choisissez une question, modifiez les hypothèses et comparez les résultats.
 

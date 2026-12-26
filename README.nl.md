@@ -6,7 +6,7 @@
 
 [Interactieve catalogus](https://kimphuctran.github.io/book-labs/?lang=nl) · [BibTeX-verwijzingen](books.bib) · [Boekgegevens](books.json)
 
-[Automatische regeltechniek · 25 Pythonpractica en interactieve stabiliteitstoetsen](https://kimphuctran.github.io/book-labs/automatic-control-theory/?lang=nl) · [GitHub](automatic-control-theory/README.nl.md)
+[Automatische regeltechniek · 25 Pythonpractica en interactieve stabiliteitstoetsen](https://kimphuctran.github.io/automatic-control-theory/?lang=nl) · [GitHub](https://github.com/kimphuctran/automatic-control-theory/blob/master/README.nl.md)
 
 Wat is een tweede sensormeting waard? Welke partijen verdienen de laatste inspectieplaatsen? Wat kan een cursist nog nadat de assistent wegvalt? Kies een vraag, verander de aannames en vergelijk de uitkomsten.
 

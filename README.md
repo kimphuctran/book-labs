@@ -6,7 +6,7 @@
 
 [Explore the interactive catalogue](https://kimphuctran.github.io/book-labs/) · [BibTeX references](books.bib) · [Book metadata](books.json)
 
-[Automatic Control Theory · 25 Python labs and interactive stability tests](https://kimphuctran.github.io/book-labs/automatic-control-theory/?lang=en) · [GitHub](automatic-control-theory/README.md)
+[Automatic Control Theory · 25 Python labs and interactive stability tests](https://kimphuctran.github.io/automatic-control-theory/?lang=en) · [GitHub](https://github.com/kimphuctran/automatic-control-theory/blob/master/README.md)
 
 What is a second sensor reading worth? Which lots deserve a scarce inspection slot? What can a trainee do after the assistant goes away? Choose a question and compare the results as you change the assumptions.
 
