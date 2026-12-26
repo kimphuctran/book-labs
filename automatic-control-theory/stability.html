@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stability laboratory · Kim Phuc Tran</title>
+<style>
+:root{--ink:#10283c;--teal:#006c77;--rust:#b84d29;--paper:#f7f6f1;--line:#c8d3d1;--muted:#516875}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(1140px,93%);margin:0 auto}
+header,nav,.line,.controls label,.caption,.legend,footer,.languages{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:20px 0;border-bottom:1px solid var(--ink)}
+a{color:var(--teal);font-weight:650;text-underline-offset:.25em}
+button{color:inherit;border:0;background:transparent;cursor:pointer;font:inherit;font-weight:650;padding:9px 14px;border-radius:4px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #d27f15;outline-offset:3px}
+button:hover{background:#e5efeb}
+button[aria-pressed=true]{color:white;background:var(--teal)}
+.languages{gap:2px}.languages button{font-size:.84rem;padding:8px 11px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;line-height:1.13}
+h1{font-size:clamp(2.4rem,5vw,4.2rem);margin:.35em 0;letter-spacing:-.03em}
+h2{font-size:clamp(1.65rem,3vw,2.4rem);margin:0 0 .45em}
+.eyebrow{font-size:12px;letter-spacing:.13em;color:var(--teal);font-weight:750;text-transform:uppercase}
+nav{justify-content:flex-start;gap:6px;border-bottom:1px solid var(--line);padding-bottom:14px}
+nav button{font-size:.94rem;text-align:left}
+nav button span{font-size:.8rem;margin-right:8px;opacity:.85}
+.line{margin:22px 0 8px}
+#reset{border:1px solid var(--line);font-size:.86rem}
+#question{font-size:1.04rem;max-width:85ch;margin:0 0 24px;color:var(--muted)}
+.work{display:grid;grid-template-columns: minmax(255px,31%) minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+aside{background:#edf4f2;padding:24px 23px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.controls{margin-bottom:20px}
+.controls:last-child{margin-bottom:0}
+.controls label{font-size:.92rem;font-weight:650;gap:4px}
+output{color:var(--teal);font-size:1.05rem}
+output,.math,.metric,strong{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:12px 0 4px;accent-color:var(--teal);cursor:pointer;height:22px}
+.bounds{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem}
+.math{font-family:Georgia,"Times New Roman",serif;font-size:1.06rem;line-height:1.7;border-top:1px solid var(--line);padding-top:16px;overflow-wrap:anywhere}
+.math small{display:block;color:var(--muted);font: .85rem/1.45 system-ui,sans-serif;margin:12px 0 0}
+figure{margin:0;padding:24px 26px 18px;min-width:0}
+.caption{align-items:flex-start;font-size:.95rem;font-weight:650}
+#chart{display:block;width:100%;height:280px;margin:6px 0 0}
+.legend{justify-content:center;gap:6px 22px;font-size:.84rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend span:before{display:block;content:"";width:24px;border-top:3px solid var(--teal)}
+.legend span+span:before{border-top:3px dashed var(--rust)}
+.results{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:20px;padding:22px 2px}
+.metric{font-size:.86rem;color:var(--muted);overflow-wrap:anywhere}
+.metric strong{display:block;font:600 clamp(1.25rem,2.2vw,1.7rem)/1.34 system-ui,sans-serif;color:var(--ink);margin-top:5px}
+.metric+.metric{border-left:1px solid var(--line);padding-left:22px}
+.metric:last-child strong{color:var(--teal)}
+.metric:last-child strong.warning{color:var(--rust)}
+#conclusion{margin:0;padding:18px 22px;background:#dfeeed;border-left:4px solid var(--teal);line-height:1.62}
+#conclusion.warning{background:#f9eae2;border-left-color:var(--rust)}
+footer{color:var(--muted);font-size:.88rem;margin:40px 0 24px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:750px){
+body{font-size:15px}header{padding:13px 0}main{width:93%}nav{gap:4px}nav button{padding:8px}nav button span{display:none}
+.work{grid-template-columns:100%}aside{padding:16px;gap:12px}.math{font-size:.95rem;padding-top:10px}.math small{margin-top:5px}
+.controls{margin-bottom:10px}input[type=range]{margin:4px 0 0}
+figure{padding:17px 10px 12px}#chart{height:240px}.results{gap:12px;grid-template-columns:1fr 1fr}.metric+.metric{padding-left:12px}.metric:last-child{grid-column:1/-1;border-left:0;padding:0}
+.line{margin:14px 0 8px}#question{margin-bottom:14px}.caption{font-size:.86rem}.legend{font-size:.8rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header><a id="back" href="index.html">← Automatic Control Theory</a>
+<div class="languages" role="group" aria-label="Language">
+<button lang="en" aria-label="English" data-lang="en">EN</button>
+<button lang="fr" aria-label="Français" data-lang="fr">FR</button>
+<button lang="nl" aria-label="Nederlands" data-lang="nl">NL</button>
+<button lang="vi" aria-label="Tiếng Việt" data-lang="vi">VI</button>
+</div></header>
+<h1 id="heading"></h1>
+<nav id="tabs"></nav>
+<div class="line"><span class="eyebrow" id="chapter"></span><button id="reset" type="button"></button></div>
+<h2 id="title"></h2>
+<p id="question"></p>
+<div class="work">
+<aside><div id="inputs"></div><div class="math" id="model"></div></aside>
+<figure><div class="caption"><span id="ylabel"></span><span id="sample"></span></div>
+<svg xmlns="http://www.w3.org/2000/svg" id="chart" role="img"></svg>
+<figcaption class="legend"><span id="legend1"></span><span id="legend2"></span></figcaption>
+</figure>
+</div>
+<section aria-live="polite" aria-atomic="true">
+<div class="results" id="results"></div>
+<p id="conclusion"></p>
+</section>
+<footer><span>Kim Phuc Tran · Automatic Control Theory</span><span id="foot"></span></footer>
+</main>
+<script>
+"use strict";
+const q=id=>document.getElementById(id);
+const locales=['en','fr','nl','vi'];
+const query=new URLSearchParams(location.search);
+let lang=locales.includes(query.get('lang'))?query.get('lang'):'en';
+let mode=['thermal','switching','filter'].indexOf(query.get('experiment'));
+if(mode<0)mode=0;
+const t=(...values)=>values[locales.indexOf(lang)];
+const num=(x,d=3)=>Number(x).toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d});
+const defaults=[[8,2.2],[.8],[.65,.08]];
+const params=defaults.map(xs=>xs.slice());
+const text=(id,value)=>{q(id).textContent=value};
+function experiment(){
+const chapters=t('Chapters','Chapitres','Hoofdstukken','Chương');
+if(mode===0)return{
+ch:chapters+' 1 · 8 · 13',
+title:t('How long can the controller wait?','Combien de temps peut-on attendre entre deux commandes ?','Hoe lang mag de regelaar wachten?','Bộ điều khiển có thể chờ bao lâu?'),
+question:t('Compare a continuously updated thermal controller with one that holds its command for h seconds. Increase the gain or the period until the sampled error stops decaying.','Comparez une régulation thermique continue à une commande maintenue pendant h secondes. Augmentez le gain ou la période jusqu’à ce que l’erreur échantillonnée cesse de décroître en amplitude.','Vergelijk continue temperatuurregeling met een regeling die het stuursignaal h seconden vasthoudt. Verhoog de versterking of de periode totdat de amplitude van de fout niet meer afneemt.','So sánh điều khiển nhiệt liên tục với lệnh được giữ nguyên trong h giây. Tăng hệ số khuếch đại hoặc chu kỳ đến khi biên độ sai số không còn giảm.'),
+inputs:[[t('Gain K','Gain K','Versterking K','Hệ số K'),0,24,.1,1,' W/K'],[t('Period h','Période h','Periode h','Chu kỳ h'),.1,5,.05,2,' s']],
+model:'10 dθ/dt = −2θ + u<br>u = −Kθ<sub>k</sub> &nbsp; · &nbsp; θ<sub>0</sub> = 1 K<br>a = exp(−h/5)<br>λ = a − K(1 − a)/2<small>'+t('Deviation from equilibrium. The ideal actuator can heat or cool. Stability requires |λ| < 1.','Écart à l’équilibre. L’actionneur idéal peut chauffer ou refroidir. Il faut |λ| < 1 pour assurer la stabilité.','Afwijking van het evenwicht. De ideale actuator kan verwarmen en koelen. Voor stabiliteit moet |λ| < 1 gelden.','Độ lệch so với cân bằng. Cơ cấu lý tưởng có thể gia nhiệt hoặc làm mát. Điều kiện ổn định là |λ| < 1.')+'</small>',
+ylabel:t('Temperature deviation (K)','Écart de température (K)','Temperatuurafwijking (K)','Độ lệch nhiệt độ (K)'),
+leg:[t('Continuous feedback','Retour continu','Continue terugkoppeling','Phản hồi liên tục'),t('Held feedback','Commande maintenue','Vastgehouden stuursignaal','Giữ lệnh giữa hai mẫu')]
+};
+if(mode===1)return{
+ch:chapters+' 19 · 22',
+title:t('Can two stable modes diverge together?','Deux modes stables peuvent-ils diverger en alternance ?','Kunnen twee stabiele modi samen divergeren?','Hai chế độ ổn định có thể gây phân kỳ khi luân phiên không?'),
+question:t('Run the same two production cells with a fixed priority and with a supervisor that alternates priorities. Sweep the coupling t through 0.64 and compare the two-step product with each individual mode.','Simulez deux cellules de production avec une priorité fixe puis alternée. Faites varier le couplage t autour de 0,64 et comparez le produit sur deux pas à chaque mode pris séparément.','Simuleer twee productiecellen met een vaste en een wisselende prioriteit. Varieer de koppeling t rond 0,64 en vergelijk het product over twee stappen met elke afzonderlijke modus.','Mô phỏng hai cụm sản xuất với thứ tự ưu tiên cố định và luân phiên. Thay đổi hệ số liên kết t quanh 0,64 rồi so sánh tích hai bước với từng chế độ.'),
+inputs:[[t('Coupling t','Couplage t','Koppeling t','Hệ số liên kết t'),0,1.25,.01,2,'']],
+model:'A = [ 0.6 &nbsp; t &nbsp; / &nbsp; 0 &nbsp; 0.6 ]<br>B = Aᵀ &nbsp; · &nbsp; x<sub>0</sub> = (1, 1)ᵀ<br>ρ(BA) = ‖A‖₂²<small>'+t('The slash separates matrix rows. In the alternating run, A acts first and B second. The vertical scale is logarithmic.','La barre oblique sépare les lignes. En alternance, on applique A puis B. L’échelle verticale est logarithmique.','De schuine streep scheidt de rijen. Bij afwisseling komt A eerst en daarna B. De verticale schaal is logaritmisch.','Dấu gạch chéo phân tách hai hàng. Khi chuyển chế độ, áp dụng A trước rồi đến B. Trục đứng dùng thang logarit.')+'</small>',
+ylabel:t('State norm ‖x‖₂','Norme de l’état ‖x‖₂','Toestandsnorm ‖x‖₂','Chuẩn trạng thái ‖x‖₂'),
+leg:[t('Fixed A','Mode A fixe','Vaste modus A','Cố định A'),t('Alternating A, B','Alternance A, B','Afwisselend A, B','Luân phiên A, B')]
+};
+return{
+ch:t('Chapter 20','Chapitre 20','Hoofdstuk 20','Chương 20'),
+title:t('What may a learned policy command?','Quelles commandes peut-on autoriser après apprentissage ?','Welke acties mag een geleerd beleid uitvoeren?','Chính sách đã học được phép ra lệnh nào?'),
+question:t('Project a proposed action onto two different admissible intervals. Keep the same disturbance bound and compare staying inside the limits with contracting towards the origin.','Projetez une commande proposée sur deux intervalles admissibles. À perturbation bornée identique, comparez le respect des limites et la contraction vers l’origine.','Projecteer een voorgestelde actie op twee toegelaten intervallen. Vergelijk binnen de grenzen blijven met krimpen naar de oorsprong bij dezelfde storingsgrens.','Chiếu lệnh đề xuất lên hai khoảng cho phép. Với cùng giới hạn nhiễu, so sánh việc giữ trạng thái trong giới hạn với việc co dần về gốc.'),
+inputs:[[t('Amplitude A','Amplitude A','Amplitude A','Biên độ A'),0,1,.01,2,''],[t('Disturbance bound D','Borne du bruit D','Storingsgrens D','Giới hạn nhiễu D'),0,.2,.01,2,'']],
+model:'x⁺ = 1.2x + u + d &nbsp; · &nbsp; x₀ = 0.85<br>v = −0.8x + A cos(0.4k)<br>|u| ≤ 0.45 &nbsp; · &nbsp; |d| ≤ D<small>'+t('A synthetic proposal stands in for a learned policy. Choose the closest admissible u to v. The simulated disturbance points away from zero.','Une proposition synthétique simule la politique apprise. Choisissez la commande admissible la plus proche de v. La perturbation simulée éloigne l’état de zéro.','Een synthetisch voorstel vertegenwoordigt een geleerd beleid. Kies de toegelaten u die het dichtst bij v ligt. De gesimuleerde storing werkt van nul weg.','Dùng lệnh mô phỏng thay cho đầu ra của chính sách đã học. Chọn u hợp lệ gần v nhất. Nhiễu mô phỏng đẩy trạng thái ra xa gốc.')+'</small>',
+ylabel:t('State x','État x','Toestand x','Trạng thái x'),
+leg:[t('Contraction','Contraction','Contractie','Co trạng thái'),t('Invariance only','Invariance seule','Alleen invariantie','Chỉ giữ bất biến')]
+};
+}
+function evaluate(){
+const a=[],b=[];
+const stable=t('Converges','Convergence','Convergentie','Hội tụ'), diverge=t('Diverges','Divergence','Divergentie','Phân kỳ'), edge=t('At the boundary','À la limite','Op de grens','Tại biên');
+const result=t('Outcome','Résultat','Uitkomst','Kết quả');
+if(mode===0){
+ const [K,h]=params[0], e=Math.exp(-h/5), pole=e-K*(1-e)/2, limit=K<=2?Infinity:5*Math.log((K+2)/(K-2));
+ for(let k=0;k<=16;k++){a.push(Math.exp(-k*h*(2+K)/10));b.push(pole**k)}
+ const warning=Math.abs(pole)>=1-1e-12;
+ return {a,b,warning,
+ metrics:[[t('Sampled pole λ','Pôle discret λ','Discrete pool λ','Cực rời rạc λ'),num(pole,4)],[t('Critical period','Période critique','Kritieke periode','Chu kỳ tới hạn'),Number.isFinite(limit)?num(limit,4)+' s':'∞'],[result,!warning?stable:Math.abs(pole)>1+1e-12?diverge:edge]],
+ note:t('Each sample multiplies the error by λ. Negative λ reverses its sign. For K > 2 the strict limit is h < 5 ln((K + 2)/(K − 2)). At equality the oscillation persists. With 0 ≤ K ≤ 2 every finite positive period is stable.','Chaque pas multiplie l’erreur par λ. Un λ négatif inverse son signe. Pour K > 2, il faut h < 5 ln((K + 2)/(K − 2)). À égalité, l’oscillation persiste. Pour 0 ≤ K ≤ 2, toute période finie positive assure la stabilité.','Bij elke stap wordt de fout vermenigvuldigd met λ. Een negatieve λ keert het teken om. Voor K > 2 geldt de strikte grens h < 5 ln((K + 2)/(K − 2)). Bij gelijkheid blijft de trilling bestaan. Voor 0 ≤ K ≤ 2 is elke eindige positieve periode stabiel.','Mỗi bước nhân sai số với λ. Khi λ âm, sai số đổi dấu. Với K > 2, cần h < 5 ln((K + 2)/(K − 2)). Khi bằng nhau, dao động không tắt. Với 0 ≤ K ≤ 2, mọi chu kỳ dương hữu hạn đều cho hệ ổn định.')};
+}
+if(mode===1){
+ const s=params[1][0], rho=(.72+s*s+s*Math.sqrt(s*s+1.44))/2;
+ for(const seq of [a,b]){
+  let x=1,y=1;
+  for(let k=0;k<=24;k++){
+   seq.push(Math.hypot(x,y));
+   [x,y]=(seq===b&&k%2)?[.6*x,s*x+.6*y]:[.6*x+s*y,.6*y];
+  }
+ }
+ return {a,b,warning:s>=.64,
+ metrics:[['ρ(A) = ρ(B)',num(.6,2)],['ρ(BA)',num(rho,4)],[t('Alternating modes','Modes alternés','Afwisselende modi','Chế độ luân phiên'),s<.64?stable:s>.64?diverge:edge]],
+ note:t('For t < 0.64 both matrices contract the Euclidean norm, so any switching sequence converges. At t = 0.64 the product BA has an eigenvalue of one. Above that value, alternating the two stable modes produces a growing direction.','Pour t < 0,64, les deux matrices contractent la norme euclidienne, donc toute suite de commutations converge. À t = 0,64, le produit BA admet la valeur propre 1. Au-delà, l’alternance entre deux modes stables crée une direction de croissance.','Voor t < 0,64 verkleinen beide matrices de euclidische norm, zodat elke schakelreeks convergeert. Bij t = 0,64 heeft het product BA een eigenwaarde 1. Daarboven ontstaat bij afwisseling van de twee stabiele modi een groeiende richting.','Khi t < 0,64, cả hai ma trận đều làm co chuẩn Euclid nên mọi chuỗi chuyển chế độ đều cho trạng thái hội tụ. Tại t = 0,64, tích BA có một trị riêng bằng 1. Trên ngưỡng này, việc luân phiên hai chế độ ổn định tạo ra một hướng tăng trưởng.')};
+}
+const [amplitude,D]=params[2];
+for(const seq of [a,b]){
+ let x=.85;
+ for(let k=0;k<=32;k++){
+  seq.push(x);
+  const r=seq===a?.8*Math.abs(x):1-D, v=-.8*x+amplitude*Math.cos(.4*k);
+  const u=Math.max(-.45,-r-1.2*x,Math.min(v,.45,r-1.2*x));
+  const n=1.2*x+u;
+  x=n+D*Math.sign(n);
+ }
+}
+return {a,b,warning:false,
+metrics:[[t('Peak |x| with contraction','Pic de |x| avec contraction','Piek |x| met contractie','Đỉnh |x| khi co'),num(Math.max(...a.map(Math.abs)))],[t('Peak |x| with invariance','Pic de |x| avec invariance','Piek |x| met invariantie','Đỉnh |x| khi giữ bất biến'),num(Math.max(...b.map(Math.abs)))],['lim sup |xₖ| ≤ D / (1 − 0.8)',num(5*D)]],
+note:t('The invariance filter enforces |1.2x + u| ≤ 1 − D. The contraction filter enforces |1.2x + u| ≤ 0.8|x|. For |x| ≤ 1 and D ≤ 0.2 both intervals are feasible. The long-run bound applies only to the contraction filter. A persistent disturbance can keep the state away from zero.','Le premier filtre impose |1,2x + u| ≤ 1 − D. Le filtre de contraction exige |1,2x + u| ≤ 0,8|x|. Pour |x| ≤ 1 et D ≤ 0,2, les deux intervalles sont réalisables. La borne asymptotique concerne uniquement le filtre de contraction. Une perturbation persistante peut empêcher la convergence vers zéro.','Het invariantiefilter eist |1,2x + u| ≤ 1 − D. Het contractiefilter eist |1,2x + u| ≤ 0,8|x|. Voor |x| ≤ 1 en D ≤ 0,2 zijn beide intervallen haalbaar. De asymptotische grens geldt alleen voor het contractiefilter. Een aanhoudende storing kan het bereiken van nul verhinderen.','Bộ lọc bất biến yêu cầu |1,2x + u| ≤ 1 − D. Bộ lọc co yêu cầu |1,2x + u| ≤ 0,8|x|. Với |x| ≤ 1 và D ≤ 0,2, cả hai khoảng đều khả thi. Cận dài hạn chỉ áp dụng cho bộ lọc co. Nhiễu kéo dài có thể khiến trạng thái không về gốc.')};
+}
+function plot({a,b}){
+ const svg=q('chart'), w=Math.max(210,svg.clientWidth),h=svg.clientHeight;
+ const log=mode===1,all=[...a,...b],left=58,right=w-17,bottom=h-30,top=15;
+ let lo=log?Math.floor(Math.log10(Math.min(...all))):mode===2?-1:Math.min(0,...all);
+ let hi=log?Math.ceil(Math.log10(Math.max(...all))):mode===2?1:Math.max(...all);
+ if(mode===0&&lo<0){hi=Math.max(hi,-lo);lo=-hi}
+ const ticks=log?Math.min(6,hi-lo):4;
+ const xp=i=>left+(right-left)*i/(a.length-1), yp=y=>bottom-(bottom-top)*(y-lo)/(hi-lo);
+ let html='';
+ function line(x1,y1,x2,y2,c){html+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'"/>'}
+ function label(x,y,s,anchor){html+='<text x="'+x+'" y="'+y+'" font-size="11.5" text-anchor="'+anchor+'" fill="#516875">'+s+'</text>'}
+ for(let i=0;i<=ticks;i++){
+  const y=log?Math.round(lo+(hi-lo)*i/ticks):lo+(hi-lo)*i/ticks;
+  line(left,yp(y),right,yp(y),Math.abs(y)<1e-9?'#9caeae':'#dbe3e2');
+  label(left-7,yp(y)+4,log?'1e'+y:Math.abs(y)>999?y.toExponential(1):num(y,Math.abs(y)>=10?0:2),'end');
+ }
+ for(let k=0;k<a.length;k+=(a.length-1)/(w>450?8:4)){
+  line(xp(k),top,xp(k),bottom,'#edf0ef');label(xp(k),bottom+20,k,'middle');
+ }
+ for(const seq of [a,b]){
+  const c=seq===a?'#006c77':'#b84d29', points=seq.map((y,i)=>[xp(i),yp(log?Math.log10(y):y)]);
+  html+='<polyline fill="none" stroke="'+c+'" stroke-width="2.35" stroke-linejoin="round" '+(seq===b?'stroke-dasharray="6 4"':'')+' points="'+points.map(p=>p.join(',')).join(' ')+'"/>';
+  points.forEach(([x,y],i)=>{html+='<circle cx="'+x+'" cy="'+y+'" r="2.5" fill="'+c+'"><title>k = '+i+' · '+num(seq[i],5)+'</title></circle>'});
+ }
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ svg.setAttribute('aria-label',q('ylabel').textContent+' · '+q('legend1').textContent+' / '+q('legend2').textContent);
+ svg.innerHTML=html;
+}
+function update(){
+ const ex=experiment();
+ ex.inputs.forEach((v,i)=>text('val'+i,num(params[mode][i],v[4])+v[5]));
+ const r=evaluate();
+ q('results').innerHTML=r.metrics.map(([k,v],i)=>'<div class="metric">'+k+'<strong class="'+(r.warning&&i===2?'warning':'')+'">'+v+'</strong></div>').join('');
+ text('conclusion',r.note);q('conclusion').className=r.warning?'warning':'';
+ plot(r);
+}
+function display(){
+ document.documentElement.lang=lang;
+ const ex=experiment();
+ const name=t('Stability laboratory','Laboratoire de stabilité','Stabiliteitslab','Phòng thí nghiệm ổn định');
+ text('heading',name);document.title=name+' · Kim Phuc Tran';
+ q('back').href='index.html?lang='+lang;
+ text('back','← '+t('Lab catalogue','Catalogue des TP','Practicumoverzicht','Danh mục thực hành'));
+ document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.lang===lang));
+ const tabs=[t('Thermal loop','Boucle thermique','Temperatuurregeling','Vòng điều khiển nhiệt'),t('Switching','Commutation','Schakelen','Chuyển chế độ'),t('Policy filter','Filtrage des actions','Actiefilter','Lọc hành động')];
+ q('tabs').innerHTML=tabs.map((v,i)=>'<button data-mode="'+i+'" aria-pressed="'+(mode===i)+'"><span>0'+(i+1)+'</span>'+v+'</button>').join('');
+ q('tabs').querySelectorAll('button').forEach(el=>el.onclick=()=>{
+  mode=Number(el.dataset.mode);display();q('tabs').children[mode].focus({preventScroll:true});
+ });
+ text('chapter',ex.ch);text('title',ex.title);text('question',ex.question);text('reset','↺ '+t('Reset','Réinitialiser','Herstellen','Đặt lại'));
+ q('model').innerHTML=ex.model;
+ text('ylabel',ex.ylabel);text('sample',t('Sample k','Échantillon k','Meetstap k','Mẫu k'));
+ text('legend1',ex.leg[0]);text('legend2',ex.leg[1]);
+ text('foot',t('Idealised models for study','Modèles idéalisés à visée pédagogique','Vereenvoudigde onderwijsmodellen','Mô hình lý tưởng phục vụ học tập'));
+ q('inputs').innerHTML=ex.inputs.map(([name,min,max,step,d,unit],i)=>'<div class="controls"><label for="slider'+i+'">'+name+' <output id="val'+i+'" for="slider'+i+'"></output></label><input id="slider'+i+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+params[mode][i]+'"><div class="bounds"><span>'+num(min,d)+'</span><span>'+num(max,d)+'</span></div></div>').join('');
+ q('inputs').querySelectorAll('input').forEach((el,i)=>el.oninput=()=>{params[mode][i]=el.valueAsNumber;update()});
+ update();
+ const url=new URL(location.href);url.searchParams.set('lang',lang);url.searchParams.set('experiment',['thermal','switching','filter'][mode]);
+ if(location.protocol!=='file:')history.replaceState(null,'',url);
+}
+document.querySelectorAll('[data-lang]').forEach(el=>el.onclick=()=>{lang=el.dataset.lang;display()});
+q('reset').onclick=()=>{params[mode]=defaults[mode].slice();display()};
+window.addEventListener('resize',()=>plot(evaluate()));
+display();
+</script>
+</body></html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic Control Theory · Kim Phuc Tran</title>
+<meta name="description" content="25 Python experiments in feedback control, stability, learning and automation for Automatic Control Theory by Kim Phuc Tran.">
+<style>
+:root{--ink:#10283c;--paper:#f7f6f1;--teal:#006c77;--rust:#b84d29;--line:#c8d2cf;--muted:#465d68;--mint:#72e0ce;--orange:#ffac75;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 'Segoe UI',Helvetica,Arial,sans-serif}
+a{color:inherit;text-underline-offset:.22em}button,input{font:inherit;color:inherit}button{cursor:pointer;background:transparent;border:none}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d76d35;outline-offset:4px}button:hover,a:hover{text-decoration:underline}summary{cursor:pointer}
+.wrap{width:min(1160px,91%);margin:0 auto}
+.top,.brand,nav,.hero,.tools,.primary,.tune,.chap,.resources,.foot,.strip,.chartTop{display:flex;align-items:center}
+.top,.foot,.strip,.chartTop{justify-content:space-between}
+.top{min-height:74px;padding:12px 0;gap:12px}
+.brand{gap:12px;font:600 1.15rem var(--serif)}
+nav{gap:4px}nav button{font-size:.84rem;padding:6px 11px;font-weight:650;border-radius:4px;letter-spacing:.03em}
+nav button[aria-pressed=true]{color:white;background:var(--teal)}
+.skip{position:absolute;top:-150px;background:white;padding:.7rem;z-index:2}.skip:focus{top:0}
+header{background:var(--ink);color:#fff}
+.hero{padding:42px 0 46px;gap:6%}
+.intro{flex:1}
+.kicker,.tag,.counter{font:700 .77rem/1.4 'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.kicker{color:var(--mint)}
+h1,h2,h3,p{margin:0}
+h1{font:500 clamp(3.2rem,5.75vw,5.2rem)/1.01 var(--serif);letter-spacing:-.043em;margin:15px 0 19px}
+.intro p{font-size:1.04rem;color:#d6e5e9;max-width:49ch}
+.tools{flex-wrap:wrap;gap:18px;margin-top:24px}
+.tools a{font-size:.92rem;font-weight:650}
+.primary{gap:9px;color:var(--ink);background:var(--mint);border-radius:5px;padding:.7rem 1rem;text-decoration:none}
+.primary:hover{background:#9df0e3}
+figure{margin:0;width:44%}
+.chartTop{font-size:.84rem;gap:8px;line-height:1.25;color:#eff8f7}
+.chartTop .number{font:700 1.25rem var(--mono);color:var(--orange);white-space:nowrap}
+#curve{display:block;width:100%;margin:11px 0 6px}
+.tune{font-size:.85rem;gap:5px;color:#d9ebec;flex-wrap:wrap}
+.tune span{margin-right:auto}.tune button{padding:4px 11px;border:1px solid #648092;border-radius:4px;font:600 .85rem var(--mono)}
+.tune button[aria-pressed=true]{background:var(--orange);color:var(--ink);border-color:var(--orange)}
+details{border-bottom:1px solid var(--line);padding:18px 0;color:var(--teal)}
+summary{font-size:.95rem;font-weight:650}
+summary:hover{text-decoration:underline}
+ol{color:var(--ink);max-width:82ch}
+li{padding:.35rem 0 .35rem .25rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;border-left:3px solid var(--teal);background:#e7eeea;padding:12px 17px;font-size:.94rem}
+main{padding-top:36px;padding-bottom:50px}
+.strip{gap:12px;margin-bottom:20px}
+h2{font:500 clamp(2.15rem,4vw,3rem)/1.15 var(--serif);letter-spacing:-.033em}
+.search{display:flex;align-items:center;border:1px solid #aebebd;background:#fff;border-radius:5px;padding:9px 13px;gap:9px;color:var(--muted)}
+.search input{background:none;border:none;padding:0;width:220px;min-width:0;color:var(--ink)}
+#filters{display:flex;gap:6px 8px;flex-wrap:wrap}
+#filters button{font-size:.89rem;font-weight:600;line-height:1.4;padding:.53rem .92rem;border-radius:4px;border:1px solid var(--line)}
+#filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.counter{color:var(--muted);margin:1.6rem 0 0;letter-spacing:.06em}
+section{margin-top:24px}
+h3{font:500 1.8rem/1.15 var(--serif);letter-spacing:-.018em;border-bottom:1px solid var(--ink);padding-bottom:13px}
+.tag{color:var(--teal);display:block;margin-bottom:6px}
+.chap{gap:20px;border-bottom:1px solid var(--line);padding:20px 2px}
+.chap:hover{background:#f2f2eb}
+.idx{font:400 1.9rem/1 var(--serif);color:var(--rust);align-self:flex-start;min-width:2ch}
+.desc{flex:1}
+.desc strong{font-weight:650;font-size:1.14rem;line-height:1.3}
+.desc p{font-size:.95rem;color:var(--muted);margin-top:4px}
+.resources{gap:16px;font-weight:600;font-size:.89rem;color:var(--teal)}
+.resources a{display:flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none}
+.resources a:hover{text-decoration:underline}
+.resources .code{font:600 .85rem var(--mono)}
+.resources svg,.primary svg,.search svg{flex-shrink:0}
+.foot{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);gap:10px;font-size:.88rem;flex-wrap:wrap}
+.empty{margin:2rem 0;font:1.4rem var(--serif)}
+@media(max-width:940px){.hero{gap:4%}.intro .tools{gap:16px}.tools a{font-size:.88rem}.resources{flex-direction:column;align-items:flex-start;gap:10px}}
+@media(max-width:760px){.hero{flex-direction:column;align-items:flex-start;gap:32px;padding:30px 0 29px}.intro p{max-width:55ch}figure{width:min(100%,520px)}.tools{margin-top:20px}h1{font-size:clamp(2.85rem,10vw,4.1rem)}.top{min-height:62px}.brand{font-size:1rem;gap:7px}nav button{font-size:.8rem;padding:5px 8px}.strip{align-items:flex-start;flex-direction:column}.search,.search input{width:100%}.chap{align-items:flex-start;display:grid;grid-template-columns:34px 1fr;gap:11px}.resources{grid-column:2;flex-direction:row;gap:18px;flex-wrap:wrap}.idx{font-size:1.6rem}#filters button{padding:7px 10px;font-size:.86rem}main{padding-top:26px}.tune{font-size:.78rem}.tune button{padding:5px 8px}.desc strong{font-size:1.08rem}}
+@media(max-width:430px){.brand svg{display:none}.brand{font-size:.94rem}nav{gap:1px}.tools{align-items:flex-start;flex-direction:column;gap:12px}.wrap{width:90%}.top{gap:2px}.chartTop{font-size:.79rem}.chartTop .number{font-size:1rem}.tune span{flex-basis:100%}h3{font-size:1.56rem}.tune button{padding:7px 15px}}
+@media print{body{background:white}header{background:white;color:var(--ink)}.intro p,.kicker{color:var(--ink)}.tools,nav,.search,#filters,details,figure,.skip{display:none}.chap{break-inside:avoid}h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#catalogue" id="skip">Experiments</a>
+<div class="wrap top" id="top">
+<div class="brand"><svg aria-hidden="true" width="38" height="30" fill="none" viewBox="0 0 38 30"><path d="M1 26H37 M3 2V26" stroke="#69808d"/><path d="M3 26C6 26 6 3 14 3S20 17 26 17S30 12 37 12" stroke="#006c77" stroke-width="2.5"/><circle cx="14" cy="3" r="3" fill="#b84d29"/></svg>Kim Phuc Tran</div>
+<nav id="languages"><button lang="en" aria-label="English" data-lang="en">EN</button><button lang="fr" aria-label="Français" data-lang="fr">FR</button><button lang="nl" aria-label="Nederlands" data-lang="nl">NL</button><button lang="vi" aria-label="Tiếng Việt" data-lang="vi">VI</button></nav>
+</div>
+<header><div class="wrap hero">
+<div class="intro">
+<div class="kicker" id="heading"></div>
+<h1 lang="en">Automatic<br>Control Theory</h1>
+<p id="lead"></p>
+<div class="tools">
+<a id="stability" class="primary" href="stability.html?lang=en"><span id="interactive"></span><svg aria-hidden="true" width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 8H16M10 2L16 8L10 14"/></svg></a>
+<a href="Python_Labs.zip" download id="zip"></a>
+</div></div>
+<figure>
+<figcaption class="chartTop"><span id="plotTitle"></span><span style="display:grid;text-align:right;gap:3px" aria-live="polite"><span id="peakLabel"></span><span id="peak" class="number"></span></span></figcaption>
+<svg id="curve" role="img" viewBox="0 0 470 208" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="tune" role="group" aria-labelledby="damping"><span id="damping"></span><button data-ratio="0.3"></button><button data-ratio="0.5"></button><button data-ratio="0.8"></button></div>
+</figure>
+</div></header>
+<div class="wrap">
+<details id="setup"><summary id="how"></summary>
+<ol><li id="install"></li><li><span id="commands"></span><pre><code>python -m pip install -r requirements.txt
+python labs/lab01.py</code></pre></li>
+<li id="results"></li></ol></details>
+<main id="catalogue">
+<div class="strip"><h2 id="title"></h2>
+<label class="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="7" cy="7" r="5.6"/><path d="M11 11l5.5 5.5"/></svg><input id="query" type="search" autocomplete="off"></label></div>
+<div id="filters" role="group"></div>
+<div class="counter" id="counter" role="status"></div>
+<div id="list"></div>
+</main>
+<footer class="foot"><span>© 2026 Kim Phuc Tran</span>
+<a href="https://github.com/kimphuctran/book-labs/tree/master/automatic-control-theory" id="github">GitHub</a>
+<a href="#top" id="back"></a></footer>
+</div>
+<script>
+'use strict';
+const labs=
+[
+{"en":["Thermal feedback","When heat loss increases by 4 W, how far does each equilibrium shift?"],"fr":["Régulation thermique","Quand les pertes augmentent de 4 W, de combien chaque température d’équilibre varie-t-elle ?"],"nl":["Temperatuurregeling","Hoeveel verschuift elke evenwichtstemperatuur als het warmteverlies met 4 W toeneemt?"],"vi":["Điều khiển nhiệt độ","Khi công suất nhiệt thất thoát tăng thêm 4 W, nhiệt độ cân bằng của từng phương án thay đổi bao nhiêu?"]},
+{"en":["Feedback paths","Which test input detects a reversed sensor-noise sign in the output equation?"],"fr":["Boucle de retour","Quelle entrée d’essai révèle une inversion du signe du bruit de mesure dans l’équation de sortie ?"],"nl":["Terugkoppeling","Welk testsignaal onthult een verkeerd teken voor de meetruis in de uitgangsvergelijking?"],"vi":["Các đường truyền trong vòng kín","Tín hiệu thử nào giúp phát hiện việc đảo dấu nhiễu đo trong phương trình đầu ra?"]},
+{"en":["Zeros and overshoot","How does moving the zero from −4 to +4 change the initial motion?"],"fr":["Zéros et dépassement","Comment le déplacement du zéro de −4 à +4 modifie-t-il le mouvement initial ?"],"nl":["Nulpunten en doorschot","Hoe verandert de beginbeweging als het nulpunt van −4 naar +4 verschuift?"],"vi":["Điểm không và độ quá điều chỉnh","Chuyển điểm không từ −4 sang +4 làm thay đổi chuyển động ban đầu như thế nào?"]},
+{"en":["Root locus","How many poles cross into the right half-plane as K increases from 5.9 to 6.1?"],"fr":["Lieu des racines","Combien de pôles passent dans le demi-plan droit lorsque K passe de 5,9 à 6,1 ?"],"nl":["Wortellijn","Hoeveel polen gaan naar het rechterhalfvlak als K van 5,9 naar 6,1 stijgt?"],"vi":["Quỹ đạo nghiệm số","Có bao nhiêu cực đi sang nửa mặt phẳng phải khi K tăng từ 5,9 lên 6,1?"]},
+{"en":["Nyquist and delay","What delay consumes the entire phase margin at the gain crossover?"],"fr":["Nyquist et retard","Quel retard annule la marge de phase à la pulsation de coupure à 0 dB ?"],"nl":["Nyquist en vertraging","Bij welke vertraging verdwijnt de fasemarge op de frequentie waar de versterking 0 dB is?"],"vi":["Nyquist và thời gian trễ","Độ trễ bao nhiêu sẽ làm hết dự trữ pha tại tần số cắt biên độ?"]},
+{"en":["Integrator windup","Why does ordinary PI control still request full power after the target drops at 12 s?"],"fr":["Saturation de l’intégrateur","Pourquoi le régulateur PI classique maintient-il la pleine puissance après la baisse de consigne à 12 s ?"],"nl":["Integratorverzadiging","Waarom blijft de gewone PI-regelaar na de verlaging van de gewenste temperatuur op 12 s vol vermogen vragen?"],"vi":["Tích lũy quá mức ở khâu tích phân","Vì sao bộ PI thông thường vẫn yêu cầu công suất tối đa sau khi giảm giá trị đặt ở giây thứ 12?"]},
+{"en":["Pole placement","What happens to peak force when the poles move from −3 and −2 to −6 and −4?"],"fr":["Placement de pôles","Comment évolue la force maximale en valeur absolue quand les pôles passent de −3 et −2 à −6 et −4 ?"],"nl":["Poolplaatsing","Hoe verandert de piekkracht als de polen van −3 en −2 naar −6 en −4 verschuiven?"],"vi":["Đặt cực","Độ lớn cực đại của lực thay đổi thế nào khi chuyển các cực từ −3 và −2 sang −6 và −4?"]},
+{"en":["Sampling and stability","Why does the sampled stage behave differently at periods of 0.35 s and 0.45 s?"],"fr":["Échantillonnage et stabilité","Pourquoi le comportement du chariot change-t-il entre les périodes d’échantillonnage de 0,35 s et de 0,45 s ?"],"nl":["Bemonstering en stabiliteit","Waarom gedraagt de slede zich anders bij bemonsteringsperioden van 0,35 s en 0,45 s?"],"vi":["Lấy mẫu và ổn định","Vì sao bàn trượt có đáp ứng khác nhau khi chu kỳ lấy mẫu là 0,35 s và 0,45 s?"]},
+{"en":["Velocity estimation","How much does the Kalman filter reduce velocity RMSE relative to backward differences?"],"fr":["Estimation de la vitesse","De combien le filtre de Kalman réduit-il la racine de l’erreur quadratique moyenne sur la vitesse par rapport aux différences arrière ?"],"nl":["Snelheidsschatting","Hoeveel lager is de RMSE van de geschatte snelheid met het Kalmanfilter dan met achterwaartse verschillen?"],"vi":["Ước lượng vận tốc","Bộ lọc Kalman giảm RMSE của ước lượng vận tốc bao nhiêu so với phương pháp sai phân lùi?"]},
+{"en":["Local Lyapunov analysis","At radius 1.5, what bound on the decay of the Lyapunov function follows from the matrix P?"],"fr":["Analyse locale de Lyapunov","Pour un rayon de 1,5, quelle borne de décroissance de la fonction de Lyapunov déduit-on de la matrice P ?"],"nl":["Lokale Lyapunovanalyse","Welke grens voor de afname van de Lyapunovfunctie volgt uit matrix P bij een straal van 1,5?"],"vi":["Phân tích Lyapunov cục bộ","Với bán kính 1,5, từ ma trận P có thể suy ra cận nào cho tốc độ suy giảm của hàm Lyapunov?"]},
+{"en":["Optimal feedback","How close is the minimum cost on the gain grid to the Riccati solution?"],"fr":["Retour optimal","Quel écart sépare le coût minimal sur la grille de gains de la solution de Riccati ?"],"nl":["Optimale terugkoppeling","Hoe dicht ligt de laagste kost op het rooster van versterkingen bij de Riccati-oplossing?"],"vi":["Phản hồi tối ưu","Chi phí nhỏ nhất trên lưới hệ số phản hồi chênh lệch bao nhiêu so với nghiệm Riccati?"]},
+{"en":["Constrained MPC","Starting at state 3, why are all four inputs in the first optimal plan equal to −1?"],"fr":["Commande prédictive sous contraintes","En partant de l’état 3, pourquoi les quatre commandes de la première séquence optimale valent-elles −1 ?"],"nl":["Voorspellende regeling met beperkingen","Waarom zijn de vier ingangen van het eerste optimale plan allemaal −1 bij begintoestand 3?"],"vi":["Điều khiển dự báo có ràng buộc","Từ trạng thái ban đầu 3, vì sao cả bốn tín hiệu điều khiển trong phương án tối ưu đầu tiên đều bằng −1?"]},
+{"en":["Digital thermal control","At a sample period of 1 s, which gain makes the digital pole reach −1?"],"fr":["Régulation thermique numérique","Pour une période d’échantillonnage de 1 s, quel gain place le pôle discret en −1 ?"],"nl":["Digitale temperatuurregeling","Bij welke versterking bereikt de discrete pool −1 als de bemonsteringsperiode 1 s is?"],"vi":["Điều khiển nhiệt độ bằng bộ điều khiển số","Với chu kỳ lấy mẫu 1 s, hệ số khuếch đại nào đưa cực của hệ rời rạc đến −1?"]},
+{"en":["Frequency grids","Does a delay of 0.45 s exceed the first critical delay calculated from the phase margin?"],"fr":["Grilles de fréquences","Un retard de 0,45 s dépasse-t-il le premier retard critique calculé à partir de la marge de phase ?"],"nl":["Frequentieroosters","Is 0,45 s langer dan de eerste kritieke vertraging die uit de fasemarge volgt?"],"vi":["Lưới tần số","Độ trễ 0,45 s có vượt ngưỡng trễ tới hạn đầu tiên tính từ dự trữ pha không?"]},
+{"en":["MPC with CVXPY","Why is a four-step plan feasible from 3 but infeasible from 3.5?"],"fr":["Commande prédictive avec CVXPY","Pourquoi une séquence de quatre commandes est-elle réalisable depuis 3 mais pas depuis 3,5 ?"],"nl":["MPC met CVXPY","Waarom is een plan met vier stappen wel haalbaar vanuit toestand 3 maar niet vanuit 3,5?"],"vi":["MPC với CVXPY","Vì sao bài toán dự báo bốn bước có nghiệm khả thi khi xuất phát từ 3 nhưng vô nghiệm khi xuất phát từ 3,5?"]},
+{"en":["System identification","How does changing the probe amplitude from 0 to 0.3 affect the data rank and validation error?"],"fr":["Identification de systèmes","Comment le passage de l’amplitude d’excitation de 0 à 0,3 modifie-t-il le rang de la matrice de données et l’erreur de validation ?"],"nl":["Systeemidentificatie","Hoe veranderen de rang van de datamatrix en de validatiefout als de amplitude van de excitatie van 0 naar 0,3 gaat?"],"vi":["Nhận dạng hệ thống","Tăng biên độ kích thích từ 0 lên 0,3 ảnh hưởng thế nào đến hạng của ma trận dữ liệu và sai số trên tập kiểm định?"]},
+{"en":["Neural feedback","How does limiting the correction’s Lipschitz bound to 0.35 change the local pole?"],"fr":["Retour par réseau de neurones","Comment le pôle local évolue-t-il si la constante de Lipschitz de la correction est majorée par 0,35 ?"],"nl":["Neurale terugkoppeling","Hoe verandert de lokale pool als de Lipschitzconstante van de correctie hoogstens 0,35 mag zijn?"],"vi":["Phản hồi bằng mạng nơ-ron","Cực của hệ tuyến tính hóa thay đổi thế nào khi chặn hằng số Lipschitz của số hạng hiệu chỉnh ở mức 0,35?"]},
+{"en":["Policy iteration","Starting at gain 0.3, how close is the learned gain to the LQR gain after six updates?"],"fr":["Itération sur les politiques","Avec un gain initial de 0,3, quel écart reste-t-il entre le gain appris et le gain LQR après six mises à jour ?"],"nl":["Beleidsiteratie","Hoe dicht ligt de geleerde versterking na zes updates bij de LQR-versterking als de beginwaarde 0,3 is?"],"vi":["Lặp chính sách","Từ hệ số ban đầu 0,3, sau sáu lần cập nhật, hệ số học được chênh lệch bao nhiêu so với hệ số LQR?"]},
+{"en":["Switched systems","How does increasing the off-diagonal entry from 0.4 to 0.8 change the two-step spectral radius?"],"fr":["Systèmes à commutation","Comment le rayon spectral du produit sur deux pas évolue-t-il quand le coefficient hors diagonale passe de 0,4 à 0,8 ?"],"nl":["Geschakelde systemen","Hoe verandert de spectrale straal van het tweestapsproduct als het element naast de diagonaal van 0,4 naar 0,8 stijgt?"],"vi":["Hệ chuyển mạch","Bán kính phổ của tích ma trận qua hai bước thay đổi thế nào khi phần tử ngoài đường chéo tăng từ 0,4 lên 0,8?"]},
+{"en":["Action filtering","With disturbances bounded by 0.08, how does a contraction factor of 0.8 affect the final state magnitude?"],"fr":["Filtrage des commandes","Pour des perturbations bornées en valeur absolue par 0,08, quel est l’effet d’un facteur de contraction de 0,8 sur la valeur absolue de l’état final ?"],"nl":["Stuursignalen filteren","Welke invloed heeft een contractiefactor van 0,8 op de absolute eindtoestand bij verstoringen met een grootte van hoogstens 0,08?"],"vi":["Lọc tín hiệu điều khiển","Khi độ lớn nhiễu không vượt quá 0,08, hệ số co 0,8 ảnh hưởng thế nào đến độ lớn của trạng thái cuối?"]},
+{"en":["Robot joint friction","Why does applying the fitted friction compensation without a limit increase joint energy?"],"fr":["Frottement d’une articulation robotique","Pourquoi la compensation du frottement estimé augmente-t-elle l’énergie de l’articulation en l’absence de limitation ?"],"nl":["Wrijving in een robotgewricht","Waarom neemt de energie van het gewricht toe als de geschatte wrijving zonder begrenzing wordt gecompenseerd?"],"vi":["Ma sát tại khớp robot","Vì sao năng lượng của khớp tăng khi bù ma sát theo mô hình đã học mà không giới hạn hệ số bù?"]},
+{"en":["Factory dispatch","What happens to the error norm when each dispatch mode is held for three periods?"],"fr":["Ordonnancement en usine","Comment la norme de l’erreur évolue-t-elle si chaque mode d’ordonnancement est maintenu pendant trois périodes ?"],"nl":["Productieplanning","Hoe verandert de foutnorm als elke planningsmodus drie perioden behouden blijft?"],"vi":["Điều độ sản xuất","Chuẩn của sai số thay đổi thế nào khi mỗi chế độ điều độ được duy trì trong ba chu kỳ?"]},
+{"en":["Vehicle path tracking","At 3 m per sample, how does a one-sample image delay change the spectral radius?"],"fr":["Suivi de trajectoire d’un véhicule","Pour un déplacement de 3 m par échantillon, quel effet un retard d’image d’un pas a-t-il sur le rayon spectral ?"],"nl":["Trajectvolging van een voertuig","Hoe verandert de spectrale straal bij 3 m per meetinterval als het camerabeeld één interval vertraagd is?"],"vi":["Bám quỹ đạo xe","Khi xe đi được 3 m mỗi chu kỳ lấy mẫu, ảnh trễ một chu kỳ làm thay đổi bán kính phổ như thế nào?"]},
+{"en":["Humanoid balance","With a reach of 0.30 m, why do initial offsets of 0.20 m and 0.21 m lead to different outcomes?"],"fr":["Équilibre d’un robot humanoïde","Avec une portée de 0,30 m, pourquoi les écarts initiaux de 0,20 m et de 0,21 m conduisent-ils à des résultats différents ?"],"nl":["Evenwicht van een mensachtige robot","Waarom leiden beginuitwijkingen van 0,20 m en 0,21 m bij een maximaal stapbereik van 0,30 m tot verschillende uitkomsten?"],"vi":["Cân bằng của robot hình người","Với tầm bước tối đa 0,30 m, vì sao độ lệch ban đầu 0,20 m và 0,21 m dẫn đến hai kết quả khác nhau?"]},
+{"en":["Supply chain replenishment","How does using the fitted demand forecast instead of a zero forecast change order variance?"],"fr":["Réapprovisionnement","Comment la variance des commandes évolue-t-elle quand on remplace une prévision nulle par la prévision issue du modèle ajusté ?"],"nl":["Voorraadaanvulling","Hoe verandert de variantie van de bestellingen als het geschatte model de nulvoorspelling vervangt?"],"vi":["Bổ sung hàng trong chuỗi cung ứng","Phương sai lượng đặt hàng thay đổi thế nào khi dùng dự báo từ mô hình đã khớp thay cho dự báo bằng không?"]}
+]
+;
+const labels={
+en:{
+languages:'Language',heading:'Python laboratory · 25 experiments',lead:'Predict the response, run the experiment and change one assumption. Each chapter pairs a control problem with a Python script and a notebook.',interactive:'Explore stability',zip:'Download labs (.zip)',plotTitle:'03  ·  Unit step response',damping:'Damping ratio ζ',peak:'Overshoot',how:'How to run the Python labs',install:'Download and extract the ZIP file. Open a terminal in the folder containing requirements.txt and labs. Use a fresh Python 3 virtual environment.',commands:'Install the packages and run the first experiment. Replace 01 with any chapter number from 01 to 25.',results:'Compare the terminal output with your prediction and open the PDF in figures/. Change one parameter and rerun. The notebook links open GitHub and require an internet connection.',title:'Experiments',query:'Search by topic or number',filters:'Filter by part',all:'All',parts:['Classical feedback','State, stability and constrained control','A Python control laboratory','Learning inside the feedback loop','AI-enabled systems in operation'],short:['Feedback','State & stability','Python tools','ML & RL','Applications'],part:'Part',counter:'Experiments',empty:'No match. Try another topic or select all parts.',github:'Source files on GitHub',back:'Back to top',time:'Time (s)',plot:'Unit step of a second-order system with natural frequency 4 rad/s',notebook:'Notebook'},
+fr:{
+languages:'Langue',heading:'Travaux pratiques · 25 expériences',lead:'Prévoyez la réponse, lancez la simulation puis modifiez une hypothèse. Chaque chapitre associe un problème de commande à un script Python et à un carnet Jupyter.',interactive:'Explorer la stabilité',zip:'Télécharger les TP (.zip)',plotTitle:'03  ·  Réponse à un échelon unitaire',damping:'Coefficient d’amortissement ζ',peak:'Dépassement',how:'Comment réaliser les TP avec Python',install:'Téléchargez et décompressez l’archive ZIP. Ouvrez un terminal dans le dossier contenant requirements.txt et labs. Utilisez un nouvel environnement virtuel Python 3.',commands:'Installez les bibliothèques et lancez la première expérience. Remplacez 01 par le numéro de chapitre choisi, de 01 à 25.',results:'Comparez les résultats du terminal à votre prévision et ouvrez le PDF dans figures/. Modifiez un paramètre puis relancez le script. Les liens vers les carnets ouvrent GitHub et nécessitent une connexion à Internet.',title:'Expériences',query:'Thème ou numéro',filters:'Filtrer par partie',all:'Toutes',parts:['Commande classique','État, stabilité et commande sous contraintes','Travaux pratiques de commande avec Python','Apprentissage dans la boucle de commande','Applications aux systèmes intégrant l’IA'],short:['Commande classique','État et stabilité','Outils Python','Apprentissage et RL','Applications'],part:'Partie',counter:'Expériences',empty:'Aucun résultat. Essayez un autre thème ou sélectionnez toutes les parties.',github:'Fichiers sources sur GitHub',back:'Haut de page',time:'Temps (s)',plot:'Réponse indicielle d’un système du second ordre de pulsation propre 4 rad/s',notebook:'Carnet Jupyter'},
+nl:{
+languages:'Taal',heading:'Pythonpracticum · 25 experimenten',lead:'Voorspel de respons, voer het experiment uit en verander één aanname. Elk hoofdstuk koppelt een regelprobleem aan een Python-script en een Jupyter-notebook.',interactive:'Onderzoek stabiliteit',zip:'Download de practica (.zip)',plotTitle:'03  ·  Eenheidsstaprespons',damping:'Dempingsverhouding ζ',peak:'Doorschot',how:'Zo voer je de Pythonpractica uit',install:'Download het zipbestand en pak het uit. Open een terminal in de map met requirements.txt en labs. Gebruik een nieuwe virtuele Python 3-omgeving.',commands:'Installeer de pakketten en voer het eerste experiment uit. Vervang 01 door een hoofdstuknummer van 01 tot en met 25.',results:'Vergelijk de uitvoer in de terminal met je voorspelling en open de pdf in figures/. Verander één parameter en voer het script opnieuw uit. De notebooklinks openen GitHub en vereisen een internetverbinding.',title:'Experimenten',query:'Onderwerp of nummer',filters:'Filter op deel',all:'Alle',parts:['Klassieke terugkoppeling','Toestand, stabiliteit en regeling met beperkingen','Regeltechniek met Python','Leren in de regelkring','Toepassingen van systemen met AI'],short:['Terugkoppeling','Toestand en stabiliteit','Python-tools','ML en RL','Toepassingen'],part:'Deel',counter:'Experimenten',empty:'Geen resultaten. Probeer een ander onderwerp of selecteer alle delen.',github:'Bronbestanden op GitHub',back:'Terug naar boven',time:'Tijd (s)',plot:'Eenheidsstaprespons van een tweedeordesysteem met eigenhoekfrequentie 4 rad/s',notebook:'Notebook'},
+vi:{
+languages:'Ngôn ngữ',heading:'Thực hành Python · 25 thí nghiệm',lead:'Hãy dự đoán đáp ứng, chạy mô phỏng rồi thay đổi một giả thiết. Mỗi chương có một bài toán điều khiển, một tệp mã Python và một sổ tay Jupyter.',interactive:'Khảo sát tính ổn định',zip:'Tải bộ thực hành (.zip)',plotTitle:'03  ·  Đáp ứng bước đơn vị',damping:'Tỷ số cản ζ',peak:'Độ quá điều chỉnh',how:'Cách chạy các bài thực hành Python',install:'Tải và giải nén tệp ZIP. Mở cửa sổ dòng lệnh trong thư mục chứa requirements.txt và labs. Sử dụng một môi trường ảo Python 3 mới.',commands:'Cài các thư viện và chạy thí nghiệm đầu tiên. Thay 01 bằng số chương cần thực hành, từ 01 đến 25.',results:'Đối chiếu kết quả trên màn hình với dự đoán và mở tệp PDF trong thư mục figures/. Thay đổi một tham số rồi chạy lại. Các liên kết đến sổ tay Jupyter mở trang GitHub và cần kết nối Internet.',title:'Bài thực hành',query:'Tìm theo chủ đề hoặc số bài',filters:'Lọc theo phần',all:'Tất cả',parts:['Điều khiển phản hồi cổ điển','Trạng thái, ổn định và điều khiển có ràng buộc','Thực hành điều khiển với Python','Học máy trong vòng điều khiển','Ứng dụng trong các hệ thống tích hợp AI'],short:['Phản hồi','Trạng thái và ổn định','Công cụ Python','Học máy và học tăng cường','Ứng dụng'],part:'Phần',counter:'Bài thực hành',empty:'Chưa tìm thấy bài phù hợp. Hãy thử chủ đề khác hoặc chọn tất cả các phần.',github:'Mã nguồn trên GitHub',back:'Về đầu trang',time:'Thời gian (s)',plot:'Đáp ứng bước đơn vị của hệ bậc hai có tần số góc riêng 4 rad/s',notebook:'Sổ tay Jupyter'}
+};
+const el=id=>document.getElementById(id);
+const bounds=[0,6,12,15,20,25],roman=['I','II','III','IV','V'];
+const fmt=(n,d=1)=>n.toLocaleString(lang,{minimumFractionDigits:d,maximumFractionDigits:d});
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const codeIcon='<svg aria-hidden="true" width="17" height="15" viewBox="0 0 17 15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3L1 7.5L5 12M12 3L16 7.5L12 12M10 1L7 14"/></svg>';
+const bookIcon='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3H2V14H13V11M8 2H14V8M14 2L6 10"/></svg>';
+let lang='en',active=0,zeta=.5;
+function plot(){
+ const words=labels[lang], damped=4*Math.sqrt(1-zeta*zeta), sigma=4*zeta;
+ const peak=100*Math.exp(-Math.PI*sigma/damped);
+ const value=t=>1-Math.exp(-sigma*t)*(Math.cos(damped*t)+sigma/damped*Math.sin(damped*t));
+ const X=t=>36+104*t,Y=v=>171-107*v;
+ let grid='',path='';
+ for(let i=0;i<5;i++){
+   grid+='<path d="M'+X(i)+' 9V171" stroke="#375266"/><text x="'+X(i)+'" y="188" text-anchor="middle">'+i+'</text>';
+ }
+ for(let i=0;i<4;i++){
+   let y=Y(i/2);
+   grid+='<path d="M36 '+y+'H452" stroke="'+(i===2?'#b9d1db':'#375266')+'" '+(i===2?'stroke-dasharray="5 5"':'')+'/><text x="27" y="'+(y+4)+'" text-anchor="end">'+fmt(i/2,i%2?1:0)+'</text>';
+ }
+ for(let i=0;i<=400;i++){path+=(i?'L':'M')+X(i/100).toFixed(2)+' '+Y(value(i/100)).toFixed(2)}
+ el('curve').innerHTML='<g font-size="12" fill="#c8dbe2">'+grid+'<text x="244" y="205" text-anchor="middle">'+words.time+'</text></g><path d="'+path+'" stroke="#72e0ce" fill="none" stroke-width="2.8"/><circle cx="'+X(Math.PI/damped)+'" cy="'+Y(1+peak/100)+'" r="5" fill="#ffac75"/>';
+ el('peakLabel').textContent=words.peak;el('peak').textContent=fmt(peak)+'%';
+ el('curve').setAttribute('aria-label',words.plot+', ζ = '+fmt(zeta)+'. '+words.peak+' '+fmt(peak)+'%');
+ el('peak').setAttribute('aria-label',words.peak+' '+fmt(peak)+'%');
+ document.querySelectorAll('[data-ratio]').forEach(b=>{b.textContent=fmt(+b.dataset.ratio);b.setAttribute('aria-pressed',String(+b.dataset.ratio===zeta))});
+}
+function catalogue(){
+ const words=labels[lang],q=fold(el('query').value.trim());
+ let result='',count=0;
+ for(let p=0;p<5;p++){
+   if(active && active!==p+1)continue;
+   let cards='';
+   for(let i=bounds[p];i<bounds[p+1];i++){
+      const n=String(i+1).padStart(2,'0'), [title,question]=labs[i][lang];
+      if(q && (/^[0-9]{1,2}$/.test(q)?Number(q)!==i+1:!fold([n,'lab'+n+'.py',title,question,labs[i].en[0],words.parts[p]].join(' ')).includes(q)))continue;
+      cards+='<div class="chap" id="lab'+n+'"><span class="idx">'+n+'</span><div class="desc"><strong>'+title+'</strong><p>'+question+'</p></div><div class="resources"><a class="code" href="labs/lab'+n+'.py" download>'+codeIcon+'lab'+n+'.py</a><a href="https://github.com/kimphuctran/book-labs/blob/master/automatic-control-theory/notebooks/notebook'+n+'.ipynb" aria-label="'+words.notebook+' '+n+' (GitHub)">'+bookIcon+words.notebook+'</a></div></div>';
+      count++;
+   }
+   if(cards)result+='<section><h3><span class="tag">'+words.part+' '+roman[p]+'</span>'+words.parts[p]+'</h3>'+cards+'</section>';
+ }
+ el('list').innerHTML=result||'<p class="empty">'+words.empty+'</p>';
+ el('counter').textContent=words.counter+'  '+count+' / 25';
+ document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.filter===active)));
+}
+function render(local){
+ lang=Object.prototype.hasOwnProperty.call(labels,local)?local:'en';
+ const t=labels[lang];
+ document.documentElement.lang=lang;
+ document.title=t.title+' · Automatic Control Theory · Kim Phuc Tran';
+ ['heading','lead','interactive','zip','plotTitle','damping','how','install','commands','results','title','github','back'].forEach(id=>el(id).textContent=t[id]);
+ el('languages').setAttribute('aria-label',t.languages);
+ el('stability').href='stability.html?lang='+lang;
+ el('skip').textContent=t.title;
+ el('query').placeholder=t.query;el('query').setAttribute('aria-label',t.query);
+ el('filters').setAttribute('aria-label',t.filters);
+ el('filters').innerHTML=[t.all,...t.short].map((s,i)=>'<button data-filter="'+i+'">'+s+'</button>').join('');
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+ plot();catalogue();
+}
+el('filters').addEventListener('click',event=>{const b=event.target.closest('button');if(b){active=+b.dataset.filter;catalogue()}});
+el('languages').addEventListener('click',event=>{
+ const b=event.target.closest('button');if(!b)return;
+ el('query').value='';render(b.dataset.lang);
+ const url=new URL(location.href);url.searchParams.set('lang',lang);
+ try{history.replaceState(null,'',url)}catch(e){if(location.protocol!=='file:')throw e}
+});
+document.querySelectorAll('[data-ratio]').forEach(b=>b.addEventListener('click',()=>{zeta=+b.dataset.ratio;plot()}));
+el('query').addEventListener('input',catalogue);
+render(new URL(location.href).searchParams.get('lang'));
+</script>
+</body></html>
